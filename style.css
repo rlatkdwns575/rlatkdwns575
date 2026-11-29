@@ -823,6 +823,7 @@ button {
 
 .modal-image {
     margin-bottom: 24px;
+    padding-top: 4px;
 }
 
 .modal-figure {
@@ -832,10 +833,17 @@ button {
 .modal-image img,
 .modal-gallery img {
     width: 100%;
+    max-height: min(320px, 42vh);
+    object-fit: cover;
+    object-position: top center;
     border-radius: var(--radius-md);
     border: 1px solid var(--line);
     display: block;
     background: #f7f6f3;
+}
+
+.modal-gallery img {
+    max-height: min(240px, 36vh);
 }
 
 .modal-figcaption {
