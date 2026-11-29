@@ -41,24 +41,24 @@ const projectData = {
     "isa-decision-helper": {
         category: "Full Stack · Quantitative AI",
         logo: "assets/logo-isa.svg",
-        image: "assets/isa-ui-home.png",
-        imageCaption: "ISA Decision Helper — 시장 지수·ISA 설정 화면",
+        image: "assets/isa-feature-buywait.png",
+        imageCaption: "핵심 기능 — 세후 점수 기반 매수/대기 목록 + 포트폴리오 배분",
         images: [
             {
-                src: "assets/isa-ui-home.png",
-                caption: "서비스 UI — 시장 지수·ISA 세후 설정"
+                src: "assets/isa-feature-watchlist.png",
+                caption: "주요 기능 1 · ETF 검색·관심 종목 담기 → 세후 평가"
             },
             {
-                src: "assets/isa-ui-screener.png",
-                caption: "국내상장 ETF 검색·관심 종목 스크리너"
+                src: "assets/isa-feature-portfolio.png",
+                caption: "주요 기능 2 · 매수 종목 비중·정수 주·잔여 현금 포트폴리오"
             },
             {
-                src: "assets/isa-perf-comparison.png",
-                caption: "Walk-forward 게이트: Bootstrap → Kronos-mini → light_mini"
+                src: "assets/isa-perf-before-after.png",
+                caption: "성능 개선 전후 · Bootstrap → Kronos-mini/light_mini"
             },
             {
-                src: "assets/isa-process-journey.png",
-                caption: "과정 변경: 가격 예측 → 의사결정 → ISA 세후 → FT 게이트"
+                src: "assets/isa-perf-model-gate.png",
+                caption: "모델 게이트 · FT base 기각, light_mini PASS (FP=0)"
             }
         ],
         title: "ISA Decision Helper — ETF 매수 타이밍 스크리너",
@@ -66,43 +66,43 @@ const projectData = {
             "국내상장 ETF를 검색·담아 Kronos 경로 예측과 ISA 세후 규칙으로 매수/대기 목록을 만드는 웹 서비스입니다. '가격이 오를까'가 아니라 '지금 담으면 세후 기준으로 살 만한가'를 점수로 정렬합니다.",
         stacks: ["Next.js", "TypeScript", "FastAPI", "Python", "Kronos", "PyTorch", "FinanceDataReader", "Vercel", "Railway", "Docker"],
         validation: {
-            badge: "light_mini FT gate PASS · FP-first safety",
+            badge: "개선 후 · light_mini FT gate PASS (FP-first)",
             table: {
-                head: ["검증 · 개선", "내용"],
+                head: ["지표", "개선 전 (Bootstrap)", "개선 후 (Kronos-mini/light_mini)"],
                 rows: [
-                    ["문제 재정의", "단순 주가 예측 → ISA 세후 매수/대기 이진 게이트"],
-                    ["베이스라인", "Bootstrap AUC 0.29 / FP 0.40 → Kronos-mini AUC 0.89 / FP 0.00"],
-                    ["채택 모델", "Tokenizer freeze light_mini FT (step26 PASS, dense step8 hard PASS)"],
-                    ["안전 우선순위", "False Buy(거짓 매수) ≤ 베이스라인 — FP vs AUC 충돌 시 FP 우선"]
+                    ["AUC vs realized", "0.29", "0.89"],
+                    ["Direction Acc", "0.37", "0.70"],
+                    ["Buy Precision", "0.60", "1.00"],
+                    ["False Buy Rate", "0.40", "0.00"]
                 ]
             },
             metrics: {
                 items: [
-                    { label: "Direction Acc (mini)", value: 70 },
-                    { label: "AUC vs realized", value: 89 },
-                    { label: "Buy Precision", value: 100 },
-                    { label: "False Buy Rate ↓", value: 0, suffix: "%" }
+                    { label: "AUC (개선 후)", value: 89 },
+                    { label: "Direction Acc (개선 후)", value: 70 },
+                    { label: "Buy Precision (개선 후)", value: 100 },
+                    { label: "False Buy (개선 후)", value: 0, suffix: "%" }
                 ],
-                note: "※ KODEX 200·코스닥150, hold 2y / lookback 120 / step 26 walk-forward (n=30). light_mini는 FP·Precision 유지하며 corr·매수 시 실현수익 개선."
+                note: "※ walk-forward: KODEX 200·코스닥150 · hold 2y · lookback 120 · step 26 · n=30. Full FT base는 게이트 미통과 → light_mini만 채택."
             },
             methods: [
-                "가격 예측 연구에서 출발해 투자 행동(매수/대기)과 ISA 세후 점수로 제품 문제를 다시 정의",
-                "Zero-shot Kronos-base는 mini보다 약해(AUC 0.32 vs 0.89) Round-2는 mini 백본 + tokenizer freeze로 고정",
-                "Full FT base는 게이트 미통과 → light_mini만 채택해 배포 경로에 반영",
-                "UI(Vercel)와 추론 API(Railway CPU)를 분리하고, 속도는 GPU 워커 트랙으로 분리 설계"
+                "주요 제품 흐름: ETF 검색 → 관심 종목 → 세후 평가 → 매수/대기 정렬 → 포트폴리오 배분",
+                "개선 전 Bootstrap은 AUC 0.29·FP 0.40으로 약했고, Kronos-mini zero-shot이 AUC 0.89·FP 0.00으로 격차",
+                "FT base는 기각, tokenizer freeze light_mini만 PASS — 안전 게이트는 False Buy 우선",
+                "UI(Vercel)와 추론 API(Railway) 분리, 품질(FT)과 속도(GPU 워커)는 별 트랙"
             ]
         },
         structure: [
-            "web/: Next.js 스크리너 UI (Vercel) — ISA 설정·ETF 검색·매수/대기 목록",
-            "api/: FastAPI (Railway) — /screen · /predict · /portfolio/aggregate, Kronos·세후 점수",
-            "src/: ETF 카탈로그(FDR)·세후 스코어링·walk-forward 평가 메트릭 공유 모듈",
-            "scripts/ + configs/: walk-forward 평가, light_mini 파인튜닝, 임계값 스윕",
-            "workers/kronos_modal/: 속도용 GPU 원격 추론 RFC 경로 (품질 FT와 별 트랙)"
+            "web/: Next.js — ISA 설정 · ETF 검색/관심종목 · 매수·대기 · 포트폴리오 UI (Vercel)",
+            "api/: FastAPI — /screen · /predict · /portfolio/aggregate, Kronos·세후 점수 (Railway)",
+            "src/: ETF 카탈로그(FDR) · 세후 스코어링 · walk-forward 평가 메트릭",
+            "scripts/ + configs/: walk-forward · light_mini 파인튜닝 · 임계값 스윕",
+            "workers/kronos_modal/: GPU 원격 추론 RFC (속도 트랙)"
         ],
         details: [
-            "단순 시계열 가격 예측을 버리고, ISA 비과세 한도·초과 세율을 반영한 세후 기대수익으로 매수/대기를 정렬합니다.",
-            "Kronos-mini zero-shot이 Bootstrap을 크게 이긴 뒤, tokenizer를 고정한 light_mini FT만 게이트를 통과시켜 채택했습니다.",
-            "Next.js UI와 FastAPI 추론을 분리 배포해 '어디서 모델이 도는지'를 명확히 하고, 품질(FT)과 속도(GPU)를 다른 트랙으로 관리합니다."
+            "핵심 UX는 검색·관심종목·세후 매수/대기·포트폴리오 배분입니다. 시장 지수 위젯이 아니라 의사결정 화면이 제품의 중심입니다.",
+            "단순 가격 예측을 ISA 세후 매수/대기 게이트로 바꾸고, Bootstrap 대비 Kronos-mini/light_mini로 AUC·Precision을 끌어올리며 FP를 0으로 맞췄습니다.",
+            "Next.js UI와 FastAPI 추론을 분리해 배포하고, FT 품질과 GPU 속도를 다른 트랙으로 관리합니다."
         ],
         links: [
             { label: "Live Demo", url: "https://isa-decision-helper.vercel.app" },
@@ -317,7 +317,7 @@ function openModal(projectKey) {
 
     if (modalGallery) {
         if (extraImages.length) {
-            modalGallery.appendChild(el("h4", null, "과정 · 성능 기록"));
+            modalGallery.appendChild(el("h4", null, "주요 기능 · 성능 개선"));
             const grid = el("div", "modal-gallery-grid");
             extraImages.forEach((item) => {
                 const figure = el("figure", "modal-figure");

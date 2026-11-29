@@ -833,17 +833,17 @@ button {
 .modal-image img,
 .modal-gallery img {
     width: 100%;
-    max-height: min(320px, 42vh);
-    object-fit: cover;
+    max-height: min(420px, 52vh);
+    object-fit: contain;
     object-position: top center;
     border-radius: var(--radius-md);
     border: 1px solid var(--line);
     display: block;
-    background: #f7f6f3;
+    background: #f0efec;
 }
 
 .modal-gallery img {
-    max-height: min(240px, 36vh);
+    max-height: min(300px, 40vh);
 }
 
 .modal-figcaption {
