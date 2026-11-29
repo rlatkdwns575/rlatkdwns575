@@ -156,6 +156,7 @@ const modalTitle = document.querySelector("#modal-title");
 const modalSummary = document.querySelector("#modal-summary");
 const modalLogo = document.querySelector("#modal-logo");
 const modalImage = document.querySelector("#modal-image");
+const modalGallery = document.querySelector("#modal-gallery");
 const modalValidation = document.querySelector("#modal-validation");
 const modalStacks = document.querySelector("#modal-stacks");
 const modalStructure = document.querySelector("#modal-structure");
@@ -292,34 +293,55 @@ function openModal(projectKey) {
     modalSummary.textContent = project.summary;
 
     modalImage.innerHTML = "";
-    const gallery = Array.isArray(project.images) && project.images.length
-        ? project.images
-        : project.image
-            ? [{ src: project.image, caption: project.imageCaption || project.title }]
-            : [];
+    if (modalGallery) modalGallery.innerHTML = "";
 
-    if (gallery.length) {
-        gallery.forEach((item) => {
-            const figure = el("figure", "modal-figure");
-            const img = document.createElement("img");
-            img.src = item.src;
-            img.alt = item.caption || project.title;
-            img.loading = "lazy";
-            figure.appendChild(img);
-            if (item.caption) {
-                figure.appendChild(el("figcaption", "modal-figcaption", item.caption));
-            }
-            modalImage.appendChild(figure);
-        });
+    const heroSrc = project.image || null;
+    const extraImages = (Array.isArray(project.images) ? project.images : [])
+        .filter((item) => item && item.src && item.src !== heroSrc);
+
+    if (heroSrc) {
+        const figure = el("figure", "modal-figure");
+        const img = document.createElement("img");
+        img.src = heroSrc;
+        img.alt = project.imageCaption || project.title;
+        img.loading = "lazy";
+        figure.appendChild(img);
+        if (project.imageCaption) {
+            figure.appendChild(el("figcaption", "modal-figcaption", project.imageCaption));
+        }
+        modalImage.appendChild(figure);
         modalImage.style.display = "";
     } else {
         modalImage.style.display = "none";
     }
 
+    if (modalGallery) {
+        if (extraImages.length) {
+            modalGallery.appendChild(el("h4", null, "과정 · 성능 기록"));
+            const grid = el("div", "modal-gallery-grid");
+            extraImages.forEach((item) => {
+                const figure = el("figure", "modal-figure");
+                const img = document.createElement("img");
+                img.src = item.src;
+                img.alt = item.caption || project.title;
+                img.loading = "lazy";
+                figure.appendChild(img);
+                if (item.caption) {
+                    figure.appendChild(el("figcaption", "modal-figcaption", item.caption));
+                }
+                grid.appendChild(figure);
+            });
+            modalGallery.appendChild(grid);
+            modalGallery.style.display = "";
+        } else {
+            modalGallery.style.display = "none";
+        }
+    }
+
     renderValidation(modalValidation, project.validation);
-    fillBadges(modalStacks, project.stacks);
-    fillList(modalStructure, project.structure);
     fillList(modalDetails, project.details);
+    fillList(modalStructure, project.structure);
+    fillBadges(modalStacks, project.stacks);
     fillLinks(modalLinks, project.links);
 
     modal.classList.remove("hidden");
