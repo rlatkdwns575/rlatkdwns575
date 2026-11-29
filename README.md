@@ -73,6 +73,21 @@
 
 ---
 
+## 📈 [ISA Decision Helper](https://github.com/rlatkdwns575/Decision_Helper)
+
+> **ISA ETF screener with Kronos path scores and after-tax buy/wait ranking**
+
+* 🔁 Reframed stock-price prediction into an ISA **buy/wait** decision with after-tax scoring
+* 🧠 Walk-forward gate: Bootstrap → Kronos-mini → **light_mini FT** (FP-first safety PASS)
+* 🌐 Next.js UI (Vercel) + FastAPI inference (Railway), quality FT and GPU speed as separate tracks
+* 🧪 Live: [isa-decision-helper.vercel.app](https://isa-decision-helper.vercel.app)
+
+**Tech Stack**
+
+`Next.js` `FastAPI` `Kronos` `PyTorch` `Vercel` `Railway` `Docker`
+
+---
+
 ## 🔬 Other Interests & Projects
 
 * 📊 Data Analysis & Visualization

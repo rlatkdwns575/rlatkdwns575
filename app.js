@@ -38,46 +38,75 @@ const projectData = {
             { label: "모델 학습 레포 (ML)", url: "https://github.com/rlatkdwns575/jasosupporter-ml" }
         ]
     },
-    "currency-decision": {
-        category: "Data Science",
-        logo: "assets/logo-currency.svg",
-        title: "USD/KRW 장기 투자 의사결정 모델",
+    "isa-decision-helper": {
+        category: "Full Stack · Quantitative AI",
+        logo: "assets/logo-isa.svg",
+        image: "assets/isa-ui-home.png",
+        imageCaption: "ISA Decision Helper — 시장 지수·ISA 설정 화면",
+        images: [
+            {
+                src: "assets/isa-ui-home.png",
+                caption: "서비스 UI — 시장 지수·ISA 세후 설정"
+            },
+            {
+                src: "assets/isa-ui-screener.png",
+                caption: "국내상장 ETF 검색·관심 종목 스크리너"
+            },
+            {
+                src: "assets/isa-perf-comparison.png",
+                caption: "Walk-forward 게이트: Bootstrap → Kronos-mini → light_mini"
+            },
+            {
+                src: "assets/isa-process-journey.png",
+                caption: "과정 변경: 가격 예측 → 의사결정 → ISA 세후 → FT 게이트"
+            }
+        ],
+        title: "ISA Decision Helper — ETF 매수 타이밍 스크리너",
         summary:
-            "원/달러 환율과 거시경제·금융시장 데이터를 활용해 장기 투자 관점에서 달러 매수 여부를 판단하는 Transformer 기반 모델입니다. '환율이 오를까'가 아니라 '지금 매수하면 6개월 뒤 연환산 7% 이상 수익이 기대되는가'를 분류합니다.",
-        stacks: ["Python", "Transformer", "Pandas", "NumPy", "FRED API", "ECOS API", "Streamlit"],
+            "국내상장 ETF를 검색·담아 Kronos 경로 예측과 ISA 세후 규칙으로 매수/대기 목록을 만드는 웹 서비스입니다. '가격이 오를까'가 아니라 '지금 담으면 세후 기준으로 살 만한가'를 점수로 정렬합니다.",
+        stacks: ["Next.js", "TypeScript", "FastAPI", "Python", "Kronos", "PyTorch", "FinanceDataReader", "Vercel", "Railway", "Docker"],
         validation: {
+            badge: "light_mini FT gate PASS · FP-first safety",
             table: {
-                head: ["검증 설계", "내용"],
+                head: ["검증 · 개선", "내용"],
                 rows: [
-                    ["문제 정의", "장기 보유 전제의 매수(1)/비매수(0) 이진 분류"],
-                    ["타깃 라벨", "126 거래일(약 6개월) 뒤 수익률을 연환산해 7% 이상이면 1"],
-                    ["데이터 소스", "FRED(미국 금리·CPI·실업률 등) + ECOS(한국 거시지표) + USD/KRW"],
-                    ["검증 방식", "시계열 순서를 지킨 train/test 분할로 미래 데이터 누수 차단"]
+                    ["문제 재정의", "단순 주가 예측 → ISA 세후 매수/대기 이진 게이트"],
+                    ["베이스라인", "Bootstrap AUC 0.29 / FP 0.40 → Kronos-mini AUC 0.89 / FP 0.00"],
+                    ["채택 모델", "Tokenizer freeze light_mini FT (step26 PASS, dense step8 hard PASS)"],
+                    ["안전 우선순위", "False Buy(거짓 매수) ≤ 베이스라인 — FP vs AUC 충돌 시 FP 우선"]
                 ]
             },
             metrics: {
                 items: [
-                    { label: "Accuracy", value: 72 },
-                    { label: "Precision", value: 70 },
-                    { label: "Recall", value: 68 },
-                    { label: "F1-score", value: 69 }
+                    { label: "Direction Acc (mini)", value: 70 },
+                    { label: "AUC vs realized", value: 89 },
+                    { label: "Buy Precision", value: 100 },
+                    { label: "False Buy Rate ↓", value: 0, suffix: "%" }
                 ],
-                note: "※ 위 점수는 그래프 형식 예시입니다 — 실제 평가 수치로 교체해 주세요."
-            }
+                note: "※ KODEX 200·코스닥150, hold 2y / lookback 120 / step 26 walk-forward (n=30). light_mini는 FP·Precision 유지하며 corr·매수 시 실현수익 개선."
+            },
+            methods: [
+                "가격 예측 연구에서 출발해 투자 행동(매수/대기)과 ISA 세후 점수로 제품 문제를 다시 정의",
+                "Zero-shot Kronos-base는 mini보다 약해(AUC 0.32 vs 0.89) Round-2는 mini 백본 + tokenizer freeze로 고정",
+                "Full FT base는 게이트 미통과 → light_mini만 채택해 배포 경로에 반영",
+                "UI(Vercel)와 추론 API(Railway CPU)를 분리하고, 속도는 GPU 워커 트랙으로 분리 설계"
+            ]
         },
         structure: [
-            "데이터 수집: FRED·ECOS·USD/KRW 환율 데이터 통합",
-            "전처리: 날짜 정렬, 수치형 변환, forward/back fill 결측치 처리, 파생 feature 생성",
-            "타깃 생성: 126 거래일 뒤 연환산 수익률 7% 기준 라벨링",
-            "모델링·시각화: 시계열 입력 기반 이진 분류 모델 학습 후 Streamlit으로 결과 시각화"
+            "web/: Next.js 스크리너 UI (Vercel) — ISA 설정·ETF 검색·매수/대기 목록",
+            "api/: FastAPI (Railway) — /screen · /predict · /portfolio/aggregate, Kronos·세후 점수",
+            "src/: ETF 카탈로그(FDR)·세후 스코어링·walk-forward 평가 메트릭 공유 모듈",
+            "scripts/ + configs/: walk-forward 평가, light_mini 파인튜닝, 임계값 스윕",
+            "workers/kronos_modal/: 속도용 GPU 원격 추론 RFC 경로 (품질 FT와 별 트랙)"
         ],
         details: [
-            "단순 가격 예측이 아니라 실제 투자 행동으로 연결 가능한 분류 문제로 재정의했습니다.",
-            "최소 6개월 이상 보유를 전제로 한 장기 투자 의사결정 기준을 수치로 명확히 정의했습니다.",
-            "FRED·ECOS 등 서로 다른 소스의 거시·금융 데이터를 하나의 시계열로 통합했습니다."
+            "단순 시계열 가격 예측을 버리고, ISA 비과세 한도·초과 세율을 반영한 세후 기대수익으로 매수/대기를 정렬합니다.",
+            "Kronos-mini zero-shot이 Bootstrap을 크게 이긴 뒤, tokenizer를 고정한 light_mini FT만 게이트를 통과시켜 채택했습니다.",
+            "Next.js UI와 FastAPI 추론을 분리 배포해 '어디서 모델이 도는지'를 명확히 하고, 품질(FT)과 속도(GPU)를 다른 트랙으로 관리합니다."
         ],
         links: [
-            { label: "GitHub 보기", url: "https://github.com/rlatkdwns575/Currency_Decision_Maker" }
+            { label: "Live Demo", url: "https://isa-decision-helper.vercel.app" },
+            { label: "GitHub (Decision_Helper)", url: "https://github.com/rlatkdwns575/Decision_Helper" }
         ]
     },
     "lg-hair-refresher": {
@@ -263,12 +292,25 @@ function openModal(projectKey) {
     modalSummary.textContent = project.summary;
 
     modalImage.innerHTML = "";
-    if (project.image) {
-        const img = document.createElement("img");
-        img.src = project.image;
-        img.alt = project.imageCaption || project.title;
-        img.loading = "lazy";
-        modalImage.appendChild(img);
+    const gallery = Array.isArray(project.images) && project.images.length
+        ? project.images
+        : project.image
+            ? [{ src: project.image, caption: project.imageCaption || project.title }]
+            : [];
+
+    if (gallery.length) {
+        gallery.forEach((item) => {
+            const figure = el("figure", "modal-figure");
+            const img = document.createElement("img");
+            img.src = item.src;
+            img.alt = item.caption || project.title;
+            img.loading = "lazy";
+            figure.appendChild(img);
+            if (item.caption) {
+                figure.appendChild(el("figcaption", "modal-figcaption", item.caption));
+            }
+            modalImage.appendChild(figure);
+        });
         modalImage.style.display = "";
     } else {
         modalImage.style.display = "none";
