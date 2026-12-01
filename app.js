@@ -41,16 +41,24 @@ const projectData = {
     "isa-decision-helper": {
         category: "Full Stack · Quantitative AI",
         logo: "assets/logo-isa.svg",
-        image: "assets/isa-feature-buywait.png",
-        imageCaption: "핵심 기능 — 세후 점수 기반 매수/대기 목록 + 포트폴리오 배분",
+        image: "assets/isa_decision/isa_result.png",
+        imageCaption: "핵심 기능 — Kronos 세후 점수 기반 매수/대기 목록",
         images: [
             {
-                src: "assets/isa-feature-watchlist.png",
-                caption: "주요 기능 1 · ETF 검색·관심 종목 담기 → 세후 평가"
+                src: "assets/isa_decision/isa_search.png",
+                caption: "ETF 검색·관심 종목 담기 → 세후 평가"
             },
             {
-                src: "assets/isa-feature-portfolio.png",
-                caption: "주요 기능 2 · 매수 종목 비중·정수 주·잔여 현금 포트폴리오"
+                src: "assets/isa_decision/isa_portfolio.png",
+                caption: "매수 종목 비중·정수 주·잔여 현금 포트폴리오"
+            },
+            {
+                src: "assets/isa_decision/isa_detail.png",
+                caption: "종목 상세 — 경로 예측 차트·세후 지표"
+            },
+            {
+                src: "assets/isa_decision/isa_header.png",
+                caption: "시장 지수·ISA 세후 설정"
             },
             {
                 src: "assets/isa-perf-before-after.png",
@@ -112,8 +120,34 @@ const projectData = {
     "lg-hair-refresher": {
         category: "AI Service · Mobile",
         logo: "assets/logo-hair.svg",
-        image: "PuriHair_home.jpg",
-        imageCaption: "LG Hair Refresher 홈 화면",
+        image: "assets/purihair/home.jpg",
+        imageCaption: "홈 — 디바이스 상태·날씨 기반 리프레시 추천",
+        images: [
+            {
+                src: "assets/purihair/measure_result.jpg",
+                caption: "헤어 상태 진단 — 냄새·먼지·리프레시 필요도"
+            },
+            {
+                src: "assets/purihair/refresh_mode_select.jpg",
+                caption: "리프레시 모드 선택 — 맞춤·상황별 모드"
+            },
+            {
+                src: "assets/purihair/refresh_result.jpg",
+                caption: "리프레시 결과 — 전후 먼지·냄새 개선"
+            },
+            {
+                src: "assets/purihair/history1.jpg",
+                caption: "리프레시 기록 리포트 · 루틴 등록 제안"
+            },
+            {
+                src: "assets/purihair/device_manage1.jpg",
+                caption: "디바이스 관리 — 배터리·필터·향 카트리지"
+            },
+            {
+                src: "assets/purihair/calendar1.jpg",
+                caption: "로컬 캘린더 연동 — 일정 기반 추천"
+            }
+        ],
         title: "LG Hair Refresher — 모발·두피 케어 앱",
         summary:
             "헤어 리프레셔 디바이스와 연동해 모발/두피 상태를 측정하고, 모발 냄새·먼지·오염도·날씨·일정 데이터를 분석해 개인화된 리프레시 모드를 추천하며, 실행 결과와 사용 기록을 관리하는 Flutter 모바일 앱입니다.",
@@ -138,8 +172,8 @@ const projectData = {
         ],
         details: [
             "LG DX School 프로젝트로 진행해 우수상을 수상했습니다.",
-            "헤어 리프레셔 디바이스와 연동되는 Flutter 모바일 애플리케이션을 개발했습니다.",
-            "앱 아키텍처·데이터베이스 구조·핵심 서비스 플로우를 직접 설계했습니다."
+            "디바이스 연동 홈에서 배터리·필터 상태를 보고, 날씨·일정 기반 맞춤 리프레시 모드를 추천합니다.",
+            "진단 → 모드 선택 → 전후 결과 → 기록/루틴까지 end-to-end 플로우를 앱으로 구성했습니다."
         ],
         links: [
             { label: "GitHub 보기", url: "https://github.com/rlatkdwns575/LG_HAIR_REFRESHER" }
