@@ -18,7 +18,7 @@
 * 📊 Experienced in **Data Analysis, Machine Learning, and AI Service Development**
 * 🏗️ Interested in designing efficient **data structures and service architectures**
 * 🚀 I enjoy turning AI models and data into **usable end-to-end services**
-* 🌱 Currently exploring **FastAPI, Agentic AI, RAG Evaluation, and Backend Systems**
+* 🌱 Currently exploring **Next.js + FastAPI services, quantitative model gates, Agentic AI, and RAG evaluation**
 
 ---
 
@@ -26,15 +26,15 @@
 
 ### ⭐ Main
 
-- **Language:** `Python`
-- **AI & Data:** `RAG` `LLM` `Qwen3-1.7B` `QLoRA SFT` `PyTorch` `Matplotlib`
-- **App & Services:** `Flutter` `Supabase` `Gemini API`
-- **Development Workflow:** `Git` `GitHub`
+- **Language:** `Python` `Dart` `TypeScript`
+- **AI & Data:** `LLM` `RAG` `Qwen3-1.7B` `QLoRA SFT` `PyTorch` `Kronos` `walk-forward eval`
+- **App & Services:** `Flutter` `Next.js` `FastAPI` `Supabase` `Gemini API`
+- **Infra & Workflow:** `Docker` `Vercel` `Railway` `Git` `GitHub`
 
 ### 📘 Secondary
 
-- **Languages:** `Java` `Dart` `C` `C++` (C/C++ coursework)
-- **Frameworks & Tools:** `FastAPI` `LangChain` `Spring` `MySQL` `Docker`
+- **Languages:** `Java` `C` `C++` (coursework)
+- **Frameworks & Tools:** `LangChain` `Spring` `MySQL` `Figma` `Matplotlib`
 
 ---
 
@@ -53,7 +53,7 @@
 
 **Tech Stack**
 
-`Flutter` `Dart` `Supabase` `Python` `Gemini API` `RAG` `GitHub`
+`Flutter` `Dart` `go_router` `Supabase` `Figma` `Python` `Gemini API`
 
 ---
 
@@ -84,7 +84,7 @@
 
 **Tech Stack**
 
-`Next.js` `FastAPI` `Kronos` `PyTorch` `Vercel` `Railway` `Docker`
+`Next.js` `TypeScript` `FastAPI` `Python` `PyTorch` `Kronos` `FinanceDataReader` `Docker` `Vercel` `Railway`
 
 ---
 
