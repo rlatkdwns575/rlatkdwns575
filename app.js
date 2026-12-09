@@ -1,7 +1,7 @@
 const projectData = {
     "jaso-supporter": {
         category: "AI Agent · Full Stack",
-        logo: "assets/logo/logo-jaso.svg?v=2",
+        logo: "assets/logo/logo-jaso.png?v=6",
         title: "JasoSupporter — 자소서·커리어 AI 코치",
         summary: "경험을 사실 카드로 남기고, 그 카드에 적힌 내용만으로 자소서와 면접 답을 쓰는 로컬 AI 코치입니다.",
         highlights: ["로컬 모델 jaso-coach", "Qwen3-1.7B · QLoRA"],
@@ -41,7 +41,7 @@ const projectData = {
     },
     "isa-decision-helper": {
         category: "Full Stack · Quantitative AI",
-        logo: "assets/logo/logo-isa.svg?v=2",
+        logo: "assets/logo/logo-isa.png?v=6",
         image: "assets/isa_decision/isa_header.png",
         imageCaption: "시장 지수와 ISA 설정",
         imageNote: "코스피 같은 시장 지수와 함께, ISA 계좌·가입 유형·보유 기간·납입금을 정하는 화면입니다.",
@@ -238,15 +238,12 @@ const projectData = {
         },
         links: [
             { label: "GitHub", url: "https://github.com/rlatkdwns575/LG_HAIR_REFRESHER" },
-            { label: "최종 산출문서", url: "docs/purihair/5기_DX_1반5팀_최종산출문서.pdf" },
-            { label: "기획 공유", url: "docs/purihair/5기_DX_1반5팀_기획공유_향으로 덮지 않고, 공기로 되찾는 머리의 산뜻함.pdf" },
-            { label: "최종 발표", url: "docs/purihair/5기_1반(5팀)_최종발표_DX.pptx" },
-            { label: "발표 영상", url: "docs/purihair/5기_DX_1반5팀.mp4" }
+            { label: "최종 산출문서", url: "docs/purihair/5기_DX_1반5팀_최종산출문서.pdf" }
         ]
     },
     "ax-single-household": {
         category: "AX · Experience Planning",
-        logo: "assets/logo/logo-ax.svg",
+        logo: "assets/logo/logo-ax.png?v=6",
         image: "assets/ax-single-household/cover.jpg",
         imageCaption: "컨셉 표지",
         imageNote: "한 줄은 ‘당신의 무드, 이웃과 싱크하세요’입니다. 조명이 이웃과 같은 콘텐츠의 분위기를 맞추는 장면입니다.",
@@ -301,7 +298,7 @@ const projectData = {
         ],
         links: [
             { label: "GitHub", url: "https://github.com/rlatkdwns575/DCX_Loneliness_Solution" },
-            { label: "기획 장표", url: "docs/ax-single-household/1반_4팀_외로운 1인가구를 위한 감성 연결 경험.pdf" }
+            { label: "최종 기획", url: "docs/ax-single-household/1반_4팀_외로운 1인가구를 위한 감성 연결 경험.pdf" }
         ]
     }
 };

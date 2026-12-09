@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="JasoSupporter">
-  <rect width="64" height="64" rx="14" fill="#3182F6"/>
-  <rect x="15" y="16" width="30" height="22" rx="4" fill="#ffffff" opacity="0.38"/>
-  <rect x="19" y="26" width="30" height="22" rx="4" fill="#ffffff"/>
-  <path d="M25 34.5h16M25 40h10" stroke="#3182F6" stroke-width="2" stroke-linecap="round"/>
-</svg>

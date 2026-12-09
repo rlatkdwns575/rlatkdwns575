@@ -280,10 +280,6 @@ button {
     text-align: right;
 }
 
-.facts dd.facts-accent {
-    color: var(--accent);
-}
-
 /* ---------- Sections ---------- */
 .section {
     padding: 80px 0;

@@ -1,4 +1,6 @@
-# Publish README files only. PDFs, decks, and videos stay on this machine.
+# Keep large decks and the video on this machine. Publish READMEs and the linked final documents.
 docs/**
 !docs/**/
 !docs/**/README.md
+!docs/purihair/5기_DX_1반5팀_최종산출문서.pdf
+!docs/ax-single-household/1반_4팀_외로운 1인가구를 위한 감성 연결 경험.pdf
