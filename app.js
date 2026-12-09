@@ -1,7 +1,7 @@
 const projectData = {
     "jaso-supporter": {
         category: "AI Agent · Full Stack",
-        logo: "assets/logo-jaso.svg?v=2",
+        logo: "assets/logo/logo-jaso.svg?v=2",
         title: "JasoSupporter — 자소서·커리어 AI 코치",
         summary: "경험을 사실 카드로 남기고, 그 카드에 적힌 내용만으로 자소서와 면접 답을 쓰는 로컬 AI 코치입니다.",
         highlights: ["로컬 모델 jaso-coach", "Qwen3-1.7B · QLoRA"],
@@ -41,44 +41,53 @@ const projectData = {
     },
     "isa-decision-helper": {
         category: "Full Stack · Quantitative AI",
-        logo: "assets/logo-isa.svg?v=2",
-        image: "assets/isa_decision/isa_result.png",
-        imageCaption: "핵심 기능 — Kronos 세후 점수 기반 매수/대기 목록",
-        imageFrame: "web",
+        logo: "assets/logo/logo-isa.svg?v=2",
+        image: "assets/isa_decision/isa_header.png",
+        imageCaption: "시장 지수와 ISA 설정",
+        imageNote: "코스피 같은 시장 지수와 함께, ISA 계좌·가입 유형·보유 기간·납입금을 정하는 화면입니다.",
+        imageFrame: "board",
         images: [
             {
                 src: "assets/isa_decision/isa_search.png",
-                caption: "ETF 검색·관심 종목 담기 → 세후 평가",
+                caption: "ETF 검색과 관심 종목",
+                note: "테마와 종목명으로 ETF를 찾고 관심 종목에 담습니다. 담은 목록은 세후 평가로 넘어갑니다.",
                 kind: "screen",
-                frame: "web"
+                frame: "board"
             },
             {
-                src: "assets/isa_decision/isa_portfolio.png",
-                caption: "매수 종목 비중·정수 주·잔여 현금 포트폴리오",
+                src: "assets/isa_decision/isa_result.png",
+                caption: "세후 매수·대기 목록",
+                note: "관심 종목을 Kronos 세후 점수로 정렬합니다. 매수와 대기를 나누고, 기대 세후·연환산·CVaR·승률을 한 줄에 보여 줍니다.",
                 kind: "screen",
-                frame: "web"
+                frame: "board"
             },
             {
                 src: "assets/isa_decision/isa_detail.png",
-                caption: "종목 상세 — 경로 예측 차트·세후 지표",
+                caption: "종목 상세",
+                note: "종목 하나의 가격 경로와 세후 지표를 봅니다. 참고가는 모델이 쓰는 최근 종가입니다.",
                 kind: "screen",
-                frame: "web"
+                frame: "board"
             },
             {
-                src: "assets/isa_decision/isa_header.png",
-                caption: "시장 지수·ISA 세후 설정",
+                src: "assets/isa_decision/isa_portfolio.png",
+                caption: "포트폴리오 배분",
+                note: "매수로 고른 종목의 비중, 정수 주, 남은 현금을 납입금 기준으로 나눕니다.",
                 kind: "screen",
-                frame: "web"
+                frame: "board"
             },
             {
-                src: "assets/isa-perf-before-after.png",
-                caption: "성능 개선 전후 · Bootstrap → Kronos-mini/light_mini",
-                kind: "chart"
+                src: "assets/isa_decision/perf-before-after.png",
+                caption: "성능 개선 전후",
+                note: "같은 walk-forward에서 Bootstrap과 Kronos-mini/light_mini의 AUC, 방향 적중, 매수 정밀도, 잘못된 매수를 비교합니다.",
+                kind: "chart",
+                frame: "chart"
             },
             {
-                src: "assets/isa-perf-model-gate.png",
-                caption: "모델 게이트 · FT base 기각, light_mini PASS (FP=0)",
-                kind: "chart"
+                src: "assets/isa_decision/perf-model-gate.png",
+                caption: "모델 게이트",
+                note: "후보의 AUC와 잘못된 매수를 나란히 봅니다. 전체 파인튜닝은 기각되고, 잘못된 매수가 0인 light_mini가 남습니다.",
+                kind: "chart",
+                frame: "chart"
             }
         ],
         title: "ISA Decision Helper — ETF 매수 타이밍 스크리너",
@@ -134,44 +143,51 @@ const projectData = {
     },
     "lg-hair-refresher": {
         category: "AI Service · Mobile",
-        logo: "assets/logo-hair.svg?v=4",
+        logo: "assets/logo/logo-hair.png?v=5",
         image: "assets/purihair/home.jpg",
-        imageCaption: "홈 — 디바이스 상태·날씨 기반 리프레시 추천",
+        imageCaption: "홈",
+        imageNote: "연결된 기기의 배터리와 필터를 보고, 오늘 날씨에 맞는 리프레시 모드를 고릅니다.",
         imageFrame: "phone",
         images: [
             {
                 src: "assets/purihair/measure_result.jpg",
-                caption: "헤어 상태 진단 — 냄새·먼지·리프레시 필요도",
+                caption: "헤어 상태 진단",
+                note: "냄새와 먼지 진단 결과, 리프레시 필요도를 보여 주고 그에 맞는 모드를 권합니다.",
                 kind: "screen",
                 frame: "phone"
             },
             {
                 src: "assets/purihair/refresh_mode_select.jpg",
-                caption: "리프레시 모드 선택 — 맞춤·상황별 모드",
+                caption: "리프레시 모드",
+                note: "날씨로 고른 추천 모드와 외출·출근 같은 상황별 모드 중에서 선택합니다.",
                 kind: "screen",
                 frame: "phone"
             },
             {
                 src: "assets/purihair/refresh_result.jpg",
-                caption: "리프레시 결과 — 전후 먼지·냄새 개선",
+                caption: "리프레시 결과",
+                note: "리프레시 전후의 먼지와 냄새 변화를 막대로 비교합니다.",
                 kind: "screen",
                 frame: "phone"
             },
             {
                 src: "assets/purihair/history1.jpg",
-                caption: "리프레시 기록 리포트 · 루틴 등록 제안",
+                caption: "기록 리포트",
+                note: "오늘 한 리프레시와 청결도 변화를 모으고, 같은 패턴이 반복되면 루틴 등록을 제안합니다.",
                 kind: "screen",
                 frame: "phone"
             },
             {
                 src: "assets/purihair/device_manage1.jpg",
-                caption: "디바이스 관리 — 배터리·필터·향 카트리지",
+                caption: "디바이스 관리",
+                note: "배터리, 필터, 향 카트리지 잔량을 기기 한 대 기준으로 확인합니다.",
                 kind: "screen",
                 frame: "phone"
             },
             {
                 src: "assets/purihair/calendar1.jpg",
-                caption: "로컬 캘린더 연동 — 일정 기반 추천",
+                caption: "로컬 캘린더",
+                note: "휴대폰 캘린더를 연결해 오늘 일정을 읽고, 리프레시와 측정 추천에 반영합니다.",
                 kind: "screen",
                 frame: "phone"
             }
@@ -230,23 +246,26 @@ const projectData = {
     },
     "ax-single-household": {
         category: "AX · Experience Planning",
-        logo: "assets/logo-ax.svg",
-        image: "assets/ax/cover.jpg",
-        imageCaption: "WE:SEE — 당신의 무드, 이웃과 싱크하세요",
+        logo: "assets/logo/logo-ax.svg",
+        image: "assets/ax-single-household/cover.jpg",
+        imageCaption: "컨셉 표지",
+        imageNote: "한 줄은 ‘당신의 무드, 이웃과 싱크하세요’입니다. 조명이 이웃과 같은 콘텐츠의 분위기를 맞추는 장면입니다.",
         imageKind: "screen",
-        imageFrame: "web",
+        imageFrame: "slide",
         images: [
             {
-                src: "assets/ax/problem.jpg",
-                caption: "1인가구의 외로움을 해소하는 감정 가전",
+                src: "assets/ax-single-household/problem.jpg",
+                caption: "문제와 고객",
+                note: "1인가구의 외로움을 문제로 두고, 생활 태도와 활동 지향으로 고객을 나눈 장표입니다.",
                 kind: "screen",
-                frame: "web"
+                frame: "slide"
             },
             {
-                src: "assets/ax/concept.jpg",
-                caption: "서비스 정의 — 함께 보기와 실시간 반응",
+                src: "assets/ax-single-household/concept.jpg",
+                caption: "함께 보기",
+                note: "같은 영상을 함께 보면서 반응을 주고받는 경험입니다. 대상은 가벼운 연결을 원하는 1인가구입니다.",
                 kind: "screen",
-                frame: "web"
+                frame: "slide"
             }
         ],
         title: "WE:SEE — 외로운 1인가구를 위한 감성 연결",
@@ -483,8 +502,9 @@ function collectMedia(project) {
         items.push({
             src: project.image,
             caption: project.imageCaption || "",
+            note: project.imageNote || "",
             kind: project.imageKind || "screen",
-            frame: project.imageFrame || "web"
+            frame: project.imageFrame || "board"
         });
     }
     (Array.isArray(project.images) ? project.images : []).forEach((item) => {
@@ -492,22 +512,26 @@ function collectMedia(project) {
         items.push({
             src: item.src,
             caption: item.caption || "",
+            note: item.note || "",
             kind: item.kind || "screen",
-            frame: item.frame || project.imageFrame || "web"
+            frame: item.frame || project.imageFrame || "board"
         });
     });
     return items;
 }
 
 function mediaFigure(item, project) {
-    const figure = el("figure", "media-figure");
+    const figure = el("figure", "shot");
     const img = document.createElement("img");
     img.src = item.src;
     img.alt = item.caption || project.title;
     img.loading = "lazy";
     figure.appendChild(img);
-    if (item.caption) {
-        figure.appendChild(el("figcaption", "media-caption", item.caption));
+    if (item.caption || item.note) {
+        const copy = el("figcaption", "shot-copy");
+        if (item.caption) copy.appendChild(el("strong", null, item.caption));
+        if (item.note) copy.appendChild(el("p", null, item.note));
+        figure.appendChild(copy);
     }
     return figure;
 }
@@ -516,37 +540,27 @@ function renderMedia(project) {
     const items = collectMedia(project);
     const screens = items.filter((item) => item.kind !== "chart");
     const charts = items.filter((item) => item.kind === "chart");
-    const lead = screens[0];
-    const rest = screens.slice(1);
 
     projectLead.innerHTML = "";
-    projectLead.classList.remove("is-phone", "is-web");
-    if (!lead) {
-        projectLead.classList.add("hidden");
-    } else {
-        projectLead.classList.remove("hidden");
-        projectLead.classList.add(lead.frame === "phone" ? "is-phone" : "is-web");
-        projectLead.appendChild(mediaFigure(lead, project));
-    }
+    projectLead.classList.add("hidden");
 
     projectScreens.innerHTML = "";
-    if (!rest.length) {
+    if (!screens.length) {
         projectScreens.classList.add("hidden");
     } else {
         projectScreens.classList.remove("hidden");
         projectScreens.appendChild(el("h2", null, "화면"));
-        const web = rest.filter((item) => item.frame !== "phone");
-        const phone = rest.filter((item) => item.frame === "phone");
-        if (web.length) {
-            const grid = el("div", "screen-web");
-            web.forEach((item) => grid.appendChild(mediaFigure(item, project)));
+        const frames = [];
+        screens.forEach((item) => {
+            const frame = item.frame || "board";
+            if (!frames.includes(frame)) frames.push(frame);
+        });
+        frames.forEach((frame) => {
+            const group = screens.filter((item) => (item.frame || "board") === frame);
+            const grid = el("div", "shot-set is-" + frame);
+            group.forEach((item) => grid.appendChild(mediaFigure(item, project)));
             projectScreens.appendChild(grid);
-        }
-        if (phone.length) {
-            const grid = el("div", "screen-phone");
-            phone.forEach((item) => grid.appendChild(mediaFigure(item, project)));
-            projectScreens.appendChild(grid);
-        }
+        });
     }
 
     projectCharts.innerHTML = "";
@@ -556,7 +570,7 @@ function renderMedia(project) {
         projectCharts.classList.remove("hidden");
         projectCharts.appendChild(el("h2", null, "성능 그래프"));
         projectCharts.appendChild(el("p", "chart-hint", "그래프를 누르면 크게 볼 수 있습니다."));
-        const list = el("div", "chart-list");
+        const list = el("div", "shot-set is-chart");
         charts.forEach((item) => {
             const figure = mediaFigure(item, project);
             figure.classList.add("chart-figure");
@@ -655,7 +669,7 @@ function openLightbox(item, trigger) {
     lightboxReturnFocus = trigger || document.activeElement;
     lightboxImg.src = item.src;
     lightboxImg.alt = item.caption || "";
-    lightboxCaption.textContent = item.caption || "";
+    lightboxCaption.textContent = [item.caption, item.note].filter(Boolean).join(" — ");
     lightbox.classList.remove("hidden");
     lightbox.setAttribute("aria-hidden", "false");
     document.body.classList.add("lightbox-open");
