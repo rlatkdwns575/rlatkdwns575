@@ -7,7 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
     <header class="header">
@@ -49,7 +49,7 @@
                     <dl class="facts mono">
                         <div><dt>FOCUS</dt><dd>LLM · RAG · Agent</dd></div>
                         <div><dt>MAIN</dt><dd>Python · Flutter · FastAPI</dd></div>
-                        <div><dt>CERT</dt><dd>정보처리기사 · ADsP</dd></div>
+                        <div><dt>CERT</dt><dd class="facts-accent">정보처리기사 · ADsP</dd></div>
                         <div><dt>LANG</dt><dd>TOEIC 915 · Speaking AL</dd></div>
                     </dl>
                 </aside>
@@ -135,7 +135,7 @@
                         </p>
                         <div class="project-foot">
                             <span class="project-result">Qwen3-1.7B · QLoRA SFT</span>
-                            <span class="project-more mono">보러 가기 →</span>
+                            <span class="project-more">자세히 →</span>
                         </div>
                     </article>
 
@@ -147,18 +147,18 @@
                         </div>
                         <h3>ISA Decision Helper — ETF 매수 타이밍</h3>
                         <p>
-                            ETF 검색·관심종목 → 세후 매수/대기 → 포트폴리오 배분.
-                            Bootstrap 대비 Kronos-mini/light_mini로 성능 개선한 Next.js + FastAPI 서비스.
+                            ETF를 검색해 세후 매수와 대기를 나눕니다.
+                            Kronos-mini를 쓰고, 토크나이저를 고정한 light_mini만 파인튜닝해 서비스 모델로 골랐습니다.
                         </p>
                         <div class="project-foot">
-                            <span class="project-result">AUC 0.29→0.89 · FP 0%</span>
-                            <span class="project-more mono">보러 가기 →</span>
+                            <span class="project-result">Kronos-mini · light_mini FT</span>
+                            <span class="project-more">자세히 →</span>
                         </div>
                     </article>
 
                     <article class="project-card" data-project="lg-hair-refresher" tabindex="0">
                         <div class="project-card-top">
-                            <img class="project-logo" src="assets/logo-hair.png" alt="PuriHair 로고" width="46" height="46">
+                            <img class="project-logo" src="assets/logo-hair.svg?v=4" alt="PuriHair 로고" width="46" height="46">
                             <span class="project-tag">AI Service · Flutter</span>
                             <span class="project-index mono">03</span>
                         </div>
@@ -169,7 +169,7 @@
                         </p>
                         <div class="project-foot">
                             <span class="project-result">LG DX School · 우수상</span>
-                            <span class="project-more mono">보러 가기 →</span>
+                            <span class="project-more">자세히 →</span>
                         </div>
                     </article>
 
@@ -186,7 +186,7 @@
                         </p>
                         <div class="project-foot">
                             <span class="project-result">LG DX School · 1반 4팀</span>
-                            <span class="project-more mono">보러 가기 →</span>
+                            <span class="project-more">자세히 →</span>
                         </div>
                     </article>
                 </div>
@@ -217,6 +217,20 @@
                         <ul class="education-list">
                             <li><strong>세종대학교</strong><span>물리천문학과 · 소프트웨어학과 복수전공</span></li>
                             <li><strong>오금고등학교</strong><span>이공계</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card full">
+                        <h3>수상</h3>
+                        <ul class="award-list">
+                            <li>
+                                <span class="award-name">제9회 SW·AI융합경시대회 SW코딩경시대회 3등</span>
+                                <span class="award-meta">2024.12.23 · 세종대학교</span>
+                            </li>
+                            <li>
+                                <span class="award-name">지능형 고객경험데이터 분석 서비스 프로젝트 우수상</span>
+                                <span class="award-meta">2026.06.25 · Lab4DX</span>
+                            </li>
                         </ul>
                     </div>
 
@@ -299,8 +313,8 @@
                     <div class="info-card full">
                         <h3>자격증 · 어학</h3>
                         <ul class="cert-list">
-                            <li><span class="cert-name cert-lead">정보처리기사</span><span class="cert-score">국가기술자격</span></li>
-                            <li><span class="cert-name">ADsP</span><span class="cert-score">데이터 분석 준전문가</span></li>
+                            <li><span class="cert-name">정보처리기사</span><span class="cert-score">한국산업인력공단</span></li>
+                            <li><span class="cert-name">ADsP</span><span class="cert-score">한국데이터산업진흥원</span></li>
                             <li><span class="cert-name">TOEIC</span><span class="cert-score">915</span></li>
                             <li><span class="cert-name">TOEIC Speaking</span><span class="cert-score">160 / AL</span></li>
                         </ul>
@@ -328,25 +342,33 @@
     <main id="project-view" class="project-page hidden" aria-hidden="true">
         <div class="project-wrap">
             <a class="project-back" href="#projects">← 목록으로</a>
-            <header class="project-head">
-                <img id="project-logo" class="project-page-logo" alt="" width="64" height="64">
-                <div>
-                    <p id="project-category" class="project-kicker"></p>
-                    <h1 id="project-title"></h1>
+            <header class="project-hero">
+                <div class="project-head">
+                    <img id="project-logo" class="project-page-logo" alt="" width="64" height="64">
+                    <div>
+                        <p id="project-category" class="project-kicker"></p>
+                        <h1 id="project-title"></h1>
+                    </div>
                 </div>
+                <p id="project-summary" class="project-summary"></p>
+                <div id="project-highlights" class="project-highlights"></div>
+                <div id="project-links" class="project-actions"></div>
             </header>
-            <p id="project-summary" class="project-summary"></p>
-            <div id="project-links" class="project-actions"></div>
 
-            <section id="project-overview" class="project-block"></section>
-            <section id="project-role" class="project-block"></section>
-            <section id="project-stacks" class="project-block"></section>
-            <section id="project-troubleshooting" class="project-block"></section>
-            <section id="project-ai" class="project-block"></section>
+            <div id="project-lead" class="project-lead hidden"></div>
 
-            <section id="project-screens" class="project-block hidden"></section>
-            <section id="project-charts" class="project-block hidden"></section>
-            <section id="project-validation" class="project-block"></section>
+            <div class="project-story">
+                <div class="case-split">
+                    <section id="project-overview" class="project-block"></section>
+                    <section id="project-role" class="project-block"></section>
+                </div>
+                <section id="project-stacks" class="project-block"></section>
+                <section id="project-troubleshooting" class="project-block"></section>
+                <section id="project-ai" class="project-block"></section>
+                <section id="project-screens" class="project-block hidden"></section>
+                <section id="project-charts" class="project-block hidden"></section>
+                <section id="project-validation" class="project-block"></section>
+            </div>
         </div>
     </main>
 
