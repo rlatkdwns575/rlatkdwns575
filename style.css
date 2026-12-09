@@ -910,6 +910,7 @@ button {
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.85fr);
     gap: 16px;
+    align-items: start;
     min-width: 0;
 }
 
@@ -1106,8 +1107,35 @@ button {
 .project-block .case-copy + .project-list,
 .project-block .case-copy + .table-scroll,
 .project-block .case-copy + .stack-why,
+.project-block .case-copy + .brief-figure,
+.project-block .brief-figure + .table-scroll,
+.project-block .brief-figure + .project-list,
+.project-block .brief-figure + .stack-why,
+.project-block .brief-figure + .compare-block,
 .project-block .project-list + .compare-block {
     margin-top: 16px;
+}
+
+.brief-figure {
+    margin: 0;
+}
+
+.brief-figure img {
+    border-radius: 12px;
+}
+
+.case-grid + .result-badge,
+.case-grid + .stat-row,
+.trouble-charts {
+    margin-top: 18px;
+}
+
+.trouble-charts .chart-hint {
+    margin: 0 0 12px;
+}
+
+.stat-row.is-dense .stat-nums {
+    font-size: 22px;
 }
 
 .call-shift {

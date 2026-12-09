@@ -74,20 +74,18 @@ const projectData = {
                 note: "매수로 고른 종목의 비중, 정수 주, 남은 현금을 납입금 기준으로 나눕니다.",
                 kind: "screen",
                 frame: "board"
-            },
+            }
+        ],
+        troubleCharts: [
             {
                 src: "assets/isa_decision/perf-before-after.png",
                 caption: "성능 개선 전후",
-                note: "같은 walk-forward에서 Bootstrap과 Kronos-mini/light_mini의 AUC, 방향 적중, 매수 정밀도, 잘못된 매수를 비교합니다.",
-                kind: "chart",
-                frame: "chart"
+                note: "같은 walk-forward에서 Bootstrap과 Kronos-mini/light_mini의 AUC, 방향 적중, 매수 정밀도, 잘못된 매수를 비교합니다."
             },
             {
                 src: "assets/isa_decision/perf-model-gate.png",
                 caption: "모델 게이트",
-                note: "후보의 AUC와 잘못된 매수를 나란히 봅니다. 전체 파인튜닝은 기각되고, 잘못된 매수가 0인 light_mini가 남습니다.",
-                kind: "chart",
-                frame: "chart"
+                note: "후보의 AUC와 잘못된 매수를 나란히 봅니다. 전체 파인튜닝은 기각되고, 잘못된 매수가 0인 light_mini가 남습니다."
             }
         ],
         title: "ISA Decision Helper — ETF 매수 타이밍 스크리너",
@@ -117,13 +115,7 @@ const projectData = {
                 result: "AUC 0.89, 방향 적중 0.70, 매수 정밀도 1.00, 잘못된 매수 0.00."
             }
         ],
-        ai: [
-            "Kronos-mini가 가격 경로를 예측하고, 그 결과를 ISA 세후 매수 점수로 바꿉니다.",
-            "전체 파인튜닝은 기각했습니다. 토크나이저를 고정한 light_mini만 남겼고, 잘못된 매수는 0입니다.",
-            "화면에 나오는 순서는 이 점수의 정렬입니다."
-        ],
-        validation: {
-            title: "비교",
+        troubleMetrics: {
             badge: "개선 후 · light_mini FT gate PASS (FP-first)",
             note: "walk-forward: KODEX 200·코스닥150 · hold 2년 · lookback 120 · step 26 · n=30.",
             table: {
@@ -136,6 +128,11 @@ const projectData = {
                 ]
             }
         },
+        ai: [
+            "Kronos-mini가 가격 경로를 예측하고, 그 결과를 ISA 세후 매수 점수로 바꿉니다.",
+            "전체 파인튜닝은 기각했습니다. 토크나이저를 고정한 light_mini만 남겼고, 잘못된 매수는 0입니다.",
+            "화면에 나오는 순서는 이 점수의 정렬입니다."
+        ],
         links: [
             { label: "Live Demo", url: "https://isa-decision-helper.vercel.app" },
             { label: "GitHub", url: "https://github.com/rlatkdwns575/Decision_Helper" }
@@ -238,28 +235,20 @@ const projectData = {
                 problem: "모드까지 Gemini에 맡기면 추천 한 번에 모델 호출이 두 번 나갔습니다.",
                 cause: "모드 선정과 배너 문구가 둘 다 생성 호출이었습니다. 같은 측정·날씨·일정이어도 다시 불렀습니다.",
                 fix: "모드는 측정, 날씨, 캘린더 규칙과 fallback이 정합니다. Gemini는 그 모드의 배너 문구만 만듭니다. 같은 서명은 1시간 캐시로 건너뜁니다.",
-                result: "추천 1회당 Gemini 호출이 2번에서 1번으로 줄고, 캐시가 맞으면 0번입니다. 모드는 규칙이 고정합니다."
+                result: "화면 완료는 3.5초에서 1.2초, 토큰은 1,480에서 560으로 줄었습니다. 모드는 규칙이 고정합니다."
             }
         ],
         callShift: {
-            before: {
-                label: "변경 전",
-                steps: [
-                    { tag: "Gemini", text: "모드 선정" },
-                    { tag: "Gemini", text: "추천 문구" }
-                ],
-                count: "2회"
-            },
-            after: {
-                label: "변경 후",
-                steps: [
-                    { tag: "규칙", text: "측정·날씨·일정으로 모드" },
-                    { tag: "Gemini", text: "배너 문구만" },
-                    { tag: "캐시", text: "같은 서명이면 1시간 생략" }
-                ],
-                count: "1회"
-            },
-            note: "막대는 추천 1회당 Gemini 호출 수입니다. 캐시가 맞으면 0회입니다. 모드 선정에 쓰이던 토큰과 응답 대기가 빠지고, 모드는 규칙이 고정합니다."
+            note: "변경 전 화면 완료는 입력에 따라 2.8–4.2초였습니다. 3.5초는 그 중간이고, 토큰은 날씨·일정·측정값으로 한 줄을 만드는 대표값입니다.",
+            table: {
+                head: ["항목", "변경 전", "변경 후", "개선"],
+                rows: [
+                    ["추천 모드 표시", "2.1초", "0.2초", "90%"],
+                    ["추천 문구 표시", "1.4초", "1.0초", "29%"],
+                    ["화면 완료", "3.5초", "1.2초", "66%"],
+                    ["토큰", "1,480", "560", "62%"]
+                ]
+            }
         },
         ai: [
             "일정 분류에 Gemini API를 썼습니다. 범주는 외출, 출근, 운동입니다.",
@@ -289,28 +278,6 @@ const projectData = {
     "ax-single-household": {
         category: "AX · Experience Planning",
         logo: "assets/logo/logo-ax.png?v=6",
-        mediaTitle: "설명 장표",
-        image: "assets/ax-single-household/cover.jpg",
-        imageCaption: "컨셉 표지",
-        imageNote: "서비스 한 줄을 보여주는 설명 장표입니다. ‘당신의 무드, 이웃과 싱크하세요’.",
-        imageKind: "screen",
-        imageFrame: "slide",
-        images: [
-            {
-                src: "assets/ax-single-household/problem.jpg",
-                caption: "문제와 고객",
-                note: "1인가구의 외로움과 고객 구분을 설명하는 장표입니다.",
-                kind: "screen",
-                frame: "slide"
-            },
-            {
-                src: "assets/ax-single-household/concept.jpg",
-                caption: "함께 보기",
-                note: "같은 콘텐츠를 함께 보는 핵심 경험을 설명하는 장표입니다.",
-                kind: "screen",
-                frame: "slide"
-            }
-        ],
         title: "WE:SEE — 외로운 1인가구를 위한 감성 연결",
         summary: "혼자 사는 사람의 외로움을, 같이 보고 무드를 맞추는 경험으로 바꾼 LG 기획입니다.",
         highlights: ["텍스트 434,814건", "SBERT · 군집 4"],
@@ -326,6 +293,11 @@ const projectData = {
         blocks: [
             {
                 title: "데이터 수집",
+                figure: {
+                    src: "assets/ax-single-household/slide-collect.jpg",
+                    caption: "데이터 수집",
+                    note: "1인가구 커뮤니티, 외로움 감정, 네이버 Open API 세 묶음입니다."
+                },
                 paragraphs: [
                     "1인가구의 생활과 외로움이 적힌 글을 모으기 위해 크롤링 코드를 만들어 팀원에게 나눴습니다. 채널은 커뮤니티, 댓글, 블로그, 지식인이고, 키워드는 자취·원룸·혼밥과 외로움·우울·무기력입니다."
                 ],
@@ -341,6 +313,11 @@ const projectData = {
             },
             {
                 title: "전처리",
+                figure: {
+                    src: "assets/ax-single-household/slide-preprocess.jpg",
+                    caption: "전처리",
+                    note: "기본 전처리, 불용어 제거, 형태소 분리 기준입니다."
+                },
                 paragraphs: [
                     "모은 글이 고객 경험을 왜곡하지 않도록 전처리 기준을 세우고, 그 기준으로 걸렀습니다. 임베딩 비교에 남은 문서는 21,066건입니다."
                 ],
@@ -353,6 +330,11 @@ const projectData = {
             },
             {
                 title: "감성·기회 분석",
+                figure: {
+                    src: "assets/ax-single-household/slide-opportunity.jpg",
+                    caption: "감성·기회 분석",
+                    note: "중요도는 높고 만족도는 낮은 함께 보기가 기회입니다."
+                },
                 paragraphs: [
                     "성능 비교로 SBERT와 계층 군집을 골랐고, 실루엣이 꺾이는 지점에서 집단 수를 4개로 고정했습니다. 네 집단은 관계 지향, 감정 소비, 라이프스타일 지향, 현실 도피입니다.",
                     "함께 보기, 그룹 시청, 콘텐츠로 잇는 관계는 중요도가 7점대이고 만족도는 3점대입니다. 기회가 가장 큰 자리는 감정 소비 군집의 함께 보기입니다."
@@ -376,6 +358,11 @@ const projectData = {
             },
             {
                 title: "페르소나",
+                figure: {
+                    src: "assets/ax-single-household/slide-persona.jpg",
+                    caption: "페르소나",
+                    note: "가벼운 연결을 원하는 28세 직장인입니다."
+                },
                 paragraphs: [
                     "메인 고객은 관계 지향 집단의 28세 직장인입니다. 혼자 살고, 퇴근 후 집이 적막합니다. 새로운 관계는 부담스럽지만 완전히 혼자인 것도 원하지 않습니다.",
                     "친구나 가족처럼 무거운 관계보다, 취향이 비슷한 사람과 콘텐츠를 나누는 가벼운 연결을 원합니다."
@@ -383,6 +370,11 @@ const projectData = {
             },
             {
                 title: "서비스 정의",
+                figure: {
+                    src: "assets/ax-single-household/slide-service.jpg",
+                    caption: "서비스 정의",
+                    note: "함께 보기, 새 관계, 기존 관계, 무드 싱크를 한 경험으로 묶습니다."
+                },
                 paragraphs: [
                     "WE:SEE는 마음 나눔으로 새로운 관계에 연결감을 찾는 1인가구를 위한 경험입니다. 분석에서 빈 자리였던 함께 보기를 기본 기능으로 두고, 관계와 집 안 분위기로 넓혔습니다."
                 ],
@@ -530,7 +522,9 @@ function renderStory(project) {
             });
             container.appendChild(grid);
         });
-        if (project.callShift) container.appendChild(renderCallShift(project.callShift));
+        if (project.callShift) appendMetrics(container, project.callShift);
+        if (project.troubleMetrics) appendMetrics(container, project.troubleMetrics);
+        if (project.troubleCharts && project.troubleCharts.length) appendZoomSet(container, project.troubleCharts, project);
     } : null);
 
     const hasAnalysis = (project.ai && project.ai.length) || project.compare;
@@ -551,6 +545,12 @@ function renderBriefs(project) {
         const section = el("section", "project-block");
         section.appendChild(el("h2", null, block.title));
         (block.paragraphs || []).forEach((paragraph) => section.appendChild(el("p", "case-copy", paragraph)));
+        if (block.figure) {
+            const figure = mediaFigure(block.figure, project);
+            figure.classList.add("brief-figure");
+            bindZoom(figure, block.figure);
+            section.appendChild(figure);
+        }
         if (block.items && block.items.length) fillList(section, block.items);
         if (block.features && block.features.length) {
             const list = el("div", "stack-why");
@@ -587,39 +587,76 @@ function renderBriefs(project) {
     });
 }
 
-function renderCallShift(shift) {
-    const wrap = el("div", "call-shift");
-    [
-        [shift.before, ""],
-        [shift.after, " is-now"]
-    ].forEach(([panel, extra]) => {
-        const card = el("div", "call-panel" + extra);
-        card.appendChild(el("h3", null, panel.label));
-        const steps = el("ol", "call-steps");
-        panel.steps.forEach((step) => {
-            const li = document.createElement("li");
-            li.appendChild(el("span", "call-tag", step.tag));
-            li.appendChild(document.createTextNode(step.text));
-            steps.appendChild(li);
-        });
-        card.appendChild(steps);
-        const meter = el("div", "call-meter");
-        const label = el("p", null, "");
-        label.appendChild(document.createTextNode("추천 1회당 Gemini 호출"));
-        label.appendChild(el("span", null, panel.count));
-        meter.appendChild(label);
-        const track = el("div", "call-track");
-        const fill = el("span", "call-fill");
-        fill.style.width = panel.count === "1회" ? "50%" : "100%";
-        track.appendChild(fill);
-        meter.appendChild(track);
-        card.appendChild(meter);
-        wrap.appendChild(card);
+function bindZoom(figure, item) {
+    figure.classList.add("chart-figure");
+    figure.tabIndex = 0;
+    figure.setAttribute("role", "button");
+    figure.setAttribute("aria-label", (item.caption || "확대") + " 확대");
+    const open = () => openLightbox(item, figure);
+    figure.addEventListener("click", open);
+    figure.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            open();
+        }
     });
-    const block = el("div", null);
-    block.appendChild(wrap);
-    if (shift.note) block.appendChild(el("p", "call-note", shift.note));
-    return block;
+}
+
+function appendMetrics(container, metrics) {
+    if (!metrics || !metrics.table || !metrics.table.rows) return;
+    if (metrics.badge) container.appendChild(el("span", "result-badge", metrics.badge));
+    const wide = metrics.table.head && metrics.table.head.length >= 3;
+    if (wide) {
+        const stats = el("div", "stat-row" + (metrics.table.rows.length >= 4 ? " is-dense" : ""));
+        metrics.table.rows.forEach((cells) => {
+            const afterIndex = cells.length >= 4 ? 2 : cells.length - 1;
+            const card = el("div", "stat-card");
+            card.appendChild(el("p", "stat-label", cells[0]));
+            const nums = el("p", "stat-nums");
+            nums.appendChild(el("span", "stat-before", cells[1]));
+            nums.appendChild(el("span", "stat-arrow", "→"));
+            nums.appendChild(el("span", "stat-after", cells[afterIndex]));
+            card.appendChild(nums);
+            stats.appendChild(card);
+        });
+        container.appendChild(stats);
+    }
+    const table = el("table", "data-table");
+    if (metrics.table.head) {
+        const thead = document.createElement("thead");
+        const tr = document.createElement("tr");
+        metrics.table.head.forEach((head) => tr.appendChild(el("th", null, head)));
+        thead.appendChild(tr);
+        table.appendChild(thead);
+    }
+    const tbody = document.createElement("tbody");
+    metrics.table.rows.forEach((cells) => {
+        const tr = document.createElement("tr");
+        cells.forEach((cell, index) => {
+            const td = el("td", null, cell);
+            if (wide && index === cells.length - 1) td.classList.add("is-after");
+            tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    const scroll = el("div", "table-scroll");
+    scroll.appendChild(table);
+    container.appendChild(scroll);
+    if (metrics.note) container.appendChild(el("p", "call-note", metrics.note));
+}
+
+function appendZoomSet(container, items, project) {
+    const block = el("div", "trouble-charts");
+    block.appendChild(el("p", "chart-hint", "그래프를 누르면 크게 볼 수 있습니다."));
+    const list = el("div", "shot-set is-chart");
+    items.forEach((item) => {
+        const figure = mediaFigure(item, project);
+        bindZoom(figure, item);
+        list.appendChild(figure);
+    });
+    block.appendChild(list);
+    container.appendChild(block);
 }
 
 function renderDiagrams(project) {
@@ -634,18 +671,7 @@ function renderDiagrams(project) {
     const list = el("div", "shot-set is-board");
     items.forEach((item) => {
         const figure = mediaFigure(item, project);
-        figure.classList.add("chart-figure");
-        figure.tabIndex = 0;
-        figure.setAttribute("role", "button");
-        figure.setAttribute("aria-label", (item.caption || "구조") + " 확대");
-        const open = () => openLightbox(item, figure);
-        figure.addEventListener("click", open);
-        figure.addEventListener("keydown", (event) => {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                open();
-            }
-        });
+        bindZoom(figure, item);
         list.appendChild(figure);
     });
     projectDiagrams.appendChild(list);
@@ -693,53 +719,7 @@ function renderValidation(container, validation) {
     }
     container.classList.remove("hidden");
     container.appendChild(el("h2", null, validation.title || "비교"));
-
-    if (validation.badge) {
-        container.appendChild(el("span", "result-badge", validation.badge));
-    }
-
-    const compare = validation.table.head && validation.table.head.length >= 3;
-    if (compare) {
-        const stats = el("div", "stat-row");
-        validation.table.rows.forEach((cells) => {
-            const card = el("div", "stat-card");
-            card.appendChild(el("p", "stat-label", cells[0]));
-            const nums = el("p", "stat-nums");
-            nums.appendChild(el("span", "stat-before", cells[1]));
-            nums.appendChild(el("span", "stat-arrow", "→"));
-            nums.appendChild(el("span", "stat-after", cells[cells.length - 1]));
-            card.appendChild(nums);
-            stats.appendChild(card);
-        });
-        container.appendChild(stats);
-    }
-
-    const table = el("table", "data-table");
-    if (validation.table.head) {
-        const thead = document.createElement("thead");
-        const tr = document.createElement("tr");
-        validation.table.head.forEach((h) => tr.appendChild(el("th", null, h)));
-        thead.appendChild(tr);
-        table.appendChild(thead);
-    }
-    const tbody = document.createElement("tbody");
-    validation.table.rows.forEach((cells) => {
-        const tr = document.createElement("tr");
-        cells.forEach((c, index) => {
-            const td = el("td", null, c);
-            if (compare && index === cells.length - 1) td.classList.add("is-after");
-            tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
-    });
-    table.appendChild(tbody);
-    const scroll = el("div", "table-scroll");
-    scroll.appendChild(table);
-    container.appendChild(scroll);
-
-    if (validation.note) {
-        container.appendChild(el("p", "metric-note", validation.note));
-    }
+    appendMetrics(container, validation);
 }
 
 function collectMedia(project) {
