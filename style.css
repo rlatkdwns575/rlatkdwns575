@@ -937,6 +937,23 @@ button {
     white-space: normal;
 }
 
+.data-table.is-metrics th:not(:first-child),
+.data-table.is-metrics td:not(:first-child) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.data-table tr.is-chosen td {
+    background: var(--accent-soft);
+}
+
+.compare-note {
+    margin: 20px 0 0;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+}
+
 .shot-set + .shot-set {
     margin-top: 28px;
 }

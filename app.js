@@ -300,27 +300,17 @@ const projectData = {
             "임베딩은 SBERT, 군집은 계층 군집 4개입니다. 이 집단이 함께 보기와 무드 싱크의 근거입니다."
         ],
         compare: {
-            note: "Silhouette score와 noise ratio를 함께 보고, 집단이 고객 경험으로 읽히는 조합을 골랐습니다.",
+            note: "같은 21,066건에서 비교한 상위 5개입니다. 실루엣이 가장 높은 KoSimCSE + HDBSCAN은 노이즈 비율 0.464, 군집 73개라 글을 거의 절반을 빼게 됩니다. 문서를 전부 쓰고 노이즈가 0인 SBERT + Hierarchical을 골랐고, 그 결과로 나눈 최종 집단은 4개입니다.",
             groups: [
                 {
-                    caption: "임베딩",
-                    head: ["방법", "글을 숫자로 바꾸는 방식", "선택"],
+                    caption: "상위 5개 조합",
+                    head: ["조합", "전체", "사용", "군집", "noise ratio", "silhouette"],
                     rows: [
-                        ["TF-IDF", "단어가 그 글에서 얼마나 도드라지는지", "비교"],
-                        ["Doc2Vec", "글 하나를 벡터 하나로 학습", "비교"],
-                        ["SBERT", "문장 의미가 가까운 글을 가깝게 둠", "최종"],
-                        ["KoBERT", "한국어 문장 모델로 임베딩", "비교"],
-                        ["KoSimCSE", "문장 유사도로 임베딩", "비교"]
-                    ]
-                },
-                {
-                    caption: "군집",
-                    head: ["방법", "집단을 나누는 방식", "선택"],
-                    rows: [
-                        ["HDBSCAN", "밀도가 높은 덩어리만 남기고 나머지는 노이즈", "비교"],
-                        ["DBSCAN", "밀도 기준으로 이웃을 묶음", "비교"],
-                        ["K-Means", "정한 개수의 중심에 글을 나눔", "비교"],
-                        ["Hierarchical Clustering", "가까운 글부터 묶어 집단 수를 고름", "최종 · 4개"]
+                        { cells: ["KoSimCSE + HDBSCAN", "21,066", "11,283", "73", "0.464", "0.594"] },
+                        { cells: ["SBERT + HDBSCAN", "21,066", "13,715", "66", "0.349", "0.530"] },
+                        { cells: ["SBERT + Hierarchical", "21,066", "21,066", "8", "0.000", "0.419"], chosen: true },
+                        { cells: ["KoSimCSE + Hierarchical", "21,066", "21,066", "8", "0.000", "0.362"] },
+                        { cells: ["Doc2Vec + K-Means", "21,066", "21,066", "8", "0.000", "-0.001"] }
                     ]
                 }
             ]
@@ -470,7 +460,7 @@ function renderCompare(container, compare) {
     (compare.groups || []).forEach((group) => {
         const block = el("div", "compare-block");
         if (group.caption) block.appendChild(el("h3", null, group.caption));
-        const table = el("table", "data-table is-wrap");
+        const table = el("table", "data-table is-metrics");
         if (group.head) {
             const thead = document.createElement("thead");
             const tr = document.createElement("tr");
@@ -479,11 +469,13 @@ function renderCompare(container, compare) {
             table.appendChild(thead);
         }
         const tbody = document.createElement("tbody");
-        (group.rows || []).forEach((cells) => {
+        (group.rows || []).forEach((row) => {
+            const cells = Array.isArray(row) ? row : row.cells;
             const tr = document.createElement("tr");
+            if (row.chosen) tr.classList.add("is-chosen");
             cells.forEach((cell, index) => {
                 const td = el("td", null, cell);
-                if (index === cells.length - 1 && String(cell).indexOf("최종") === 0) td.classList.add("is-after");
+                if (row.chosen && index === cells.length - 1) td.classList.add("is-after");
                 tr.appendChild(td);
             });
             tbody.appendChild(tr);
@@ -494,7 +486,7 @@ function renderCompare(container, compare) {
         block.appendChild(scroll);
         container.appendChild(block);
     });
-    if (compare.note) container.appendChild(el("p", "metric-note", compare.note));
+    if (compare.note) container.appendChild(el("p", "compare-note", compare.note));
 }
 
 function renderValidation(container, validation) {
