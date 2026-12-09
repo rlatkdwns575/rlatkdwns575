@@ -22,7 +22,7 @@
         </nav>
     </header>
 
-    <main>
+    <main id="home-view">
         <section id="hero" class="hero">
             <div class="container hero-grid">
                 <div class="hero-main">
@@ -106,7 +106,7 @@
                             <li>가격 예측을 ISA 세후 매수/대기 같은 행동 가능한 문제로 재정의합니다.</li>
                             <li>분석·모델 결과를 Next.js·Flutter 등 실제 서비스 UX로 연결합니다.</li>
                             <li>walk-forward 게이트와 FP-first 기준으로 모델 채택을 검증합니다.</li>
-                            <li>대표 경험: ISA Decision Helper, LG Hair Refresher</li>
+                            <li>대표 경험: JasoSupporter, ISA Decision Helper, PuriHair, WE:SEE</li>
                         </ul>
                     </div>
                 </div>
@@ -118,13 +118,13 @@
                 <header class="sec-head">
                     <span class="sec-index mono">02</span>
                     <h2>프로젝트</h2>
-                    <p>카드를 클릭하면 검증·성과, 기술 스택, 구조, 링크를 볼 수 있습니다</p>
+                    <p>카드를 누르면 개요, 역할, 트러블슈팅을 넓은 페이지에서 볼 수 있습니다</p>
                 </header>
 
                 <div class="project-grid">
                     <article class="project-card" data-project="jaso-supporter" tabindex="0">
                         <div class="project-card-top">
-                            <img class="project-logo" src="assets/logo-jaso.svg" alt="JasoSupporter 로고" width="46" height="46">
+                            <img class="project-logo" src="assets/logo-jaso.svg?v=2" alt="JasoSupporter 로고" width="46" height="46">
                             <span class="project-tag">RAG · AI Agent</span>
                             <span class="project-index mono">01</span>
                         </div>
@@ -135,13 +135,13 @@
                         </p>
                         <div class="project-foot">
                             <span class="project-result">Qwen3-1.7B · QLoRA SFT</span>
-                            <span class="project-more mono">자세히 →</span>
+                            <span class="project-more mono">보러 가기 →</span>
                         </div>
                     </article>
 
                     <article class="project-card" data-project="isa-decision-helper" tabindex="0">
                         <div class="project-card-top">
-                            <img class="project-logo" src="assets/logo-isa.svg" alt="ISA Decision Helper 로고" width="46" height="46">
+                            <img class="project-logo" src="assets/logo-isa.svg?v=2" alt="ISA Decision Helper 로고" width="46" height="46">
                             <span class="project-tag">Full Stack · Quant AI</span>
                             <span class="project-index mono">02</span>
                         </div>
@@ -152,24 +152,41 @@
                         </p>
                         <div class="project-foot">
                             <span class="project-result">AUC 0.29→0.89 · FP 0%</span>
-                            <span class="project-more mono">자세히 →</span>
+                            <span class="project-more mono">보러 가기 →</span>
                         </div>
                     </article>
 
                     <article class="project-card" data-project="lg-hair-refresher" tabindex="0">
                         <div class="project-card-top">
-                            <img class="project-logo" src="assets/logo-hair.svg" alt="LG Hair Refresher 로고" width="46" height="46">
+                            <img class="project-logo" src="assets/logo-hair.png" alt="PuriHair 로고" width="46" height="46">
                             <span class="project-tag">AI Service · Flutter</span>
                             <span class="project-index mono">03</span>
                         </div>
-                        <h3>LG Hair Refresher — 모발·두피 케어 앱</h3>
+                        <h3>PuriHair — LG 퓨리헤어</h3>
                         <p>
-                            디바이스와 연동해 모발·두피 상태를 측정하고, 상태·환경 정보를 바탕으로
-                            리프레시 모드를 추천하며 사용 기록을 관리하는 Flutter 앱.
+                            향으로 덮지 않고 공기로 머리 냄새를 줄이는 디바이스 앱.
+                            홈·측정·리프레시·기록과 일정 분류를 Flutter로 이었습니다.
                         </p>
                         <div class="project-foot">
                             <span class="project-result">LG DX School · 우수상</span>
-                            <span class="project-more mono">자세히 →</span>
+                            <span class="project-more mono">보러 가기 →</span>
+                        </div>
+                    </article>
+
+                    <article class="project-card" data-project="ax-single-household" tabindex="0">
+                        <div class="project-card-top">
+                            <img class="project-logo" src="assets/logo-ax.svg" alt="WE:SEE 로고" width="46" height="46">
+                            <span class="project-tag">AX · Experience</span>
+                            <span class="project-index mono">04</span>
+                        </div>
+                        <h3>WE:SEE — 1인가구 감성 연결</h3>
+                        <p>
+                            외로운 1인가구가 같은 콘텐츠를 함께 보며 무드를 맞추는 LG 경험 기획.
+                            텍스트에서 Actor를 나누고 함께 보기로 묶었습니다.
+                        </p>
+                        <div class="project-foot">
+                            <span class="project-result">LG DX School · 1반 4팀</span>
+                            <span class="project-more mono">보러 가기 →</span>
                         </div>
                     </article>
                 </div>
@@ -282,7 +299,7 @@
                     <div class="info-card full">
                         <h3>자격증 · 어학</h3>
                         <ul class="cert-list">
-                            <li><span class="cert-name">정보처리기사</span><span class="cert-score">국가기술자격</span></li>
+                            <li><span class="cert-name cert-lead">정보처리기사</span><span class="cert-score">국가기술자격</span></li>
                             <li><span class="cert-name">ADsP</span><span class="cert-score">데이터 분석 준전문가</span></li>
                             <li><span class="cert-name">TOEIC</span><span class="cert-score">915</span></li>
                             <li><span class="cert-name">TOEIC Speaking</span><span class="cert-score">160 / AL</span></li>
@@ -308,6 +325,31 @@
         </section>
     </main>
 
+    <main id="project-view" class="project-page hidden" aria-hidden="true">
+        <div class="project-wrap">
+            <a class="project-back" href="#projects">← 목록으로</a>
+            <header class="project-head">
+                <img id="project-logo" class="project-page-logo" alt="" width="64" height="64">
+                <div>
+                    <p id="project-category" class="project-kicker"></p>
+                    <h1 id="project-title"></h1>
+                </div>
+            </header>
+            <p id="project-summary" class="project-summary"></p>
+            <div id="project-links" class="project-actions"></div>
+
+            <section id="project-overview" class="project-block"></section>
+            <section id="project-role" class="project-block"></section>
+            <section id="project-stacks" class="project-block"></section>
+            <section id="project-troubleshooting" class="project-block"></section>
+            <section id="project-ai" class="project-block"></section>
+
+            <section id="project-screens" class="project-block hidden"></section>
+            <section id="project-charts" class="project-block hidden"></section>
+            <section id="project-validation" class="project-block"></section>
+        </div>
+    </main>
+
     <footer class="footer">
         <div class="container footer-inner">
             <span>© <span id="current-year"></span> KIM SANG JUNE</span>
@@ -315,41 +357,12 @@
         </div>
     </footer>
 
-    <div id="project-modal" class="modal hidden" aria-hidden="true">
-        <div class="modal-overlay" data-close="true"></div>
-        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-            <button class="modal-close" id="modal-close-btn" aria-label="팝업 닫기">×</button>
-            <div class="modal-head">
-                <img id="modal-logo" class="modal-logo" alt="" width="56" height="56">
-                <div>
-                    <span id="modal-category" class="modal-category"></span>
-                    <h3 id="modal-title"></h3>
-                </div>
-            </div>
-            <p id="modal-summary" class="modal-summary"></p>
-
-            <div class="modal-section">
-                <h4>상세 내용</h4>
-                <ul id="modal-details" class="modal-list"></ul>
-            </div>
-
-            <div id="modal-image" class="modal-image"></div>
-
-            <div class="modal-section" id="modal-validation"></div>
-
-            <div class="modal-section">
-                <h4>프로젝트 구조</h4>
-                <ul id="modal-structure" class="modal-list"></ul>
-            </div>
-
-            <div class="modal-section">
-                <h4>기술 스택</h4>
-                <div id="modal-stacks" class="modal-badges"></div>
-            </div>
-
-            <div id="modal-gallery" class="modal-gallery"></div>
-
-            <div class="modal-actions" id="modal-links"></div>
+    <div id="lightbox" class="lightbox hidden" aria-hidden="true">
+        <button type="button" class="lightbox-backdrop" data-close-lightbox="true" aria-label="확대 닫기"></button>
+        <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-label="그래프 확대">
+            <button type="button" class="lightbox-close" id="lightbox-close" aria-label="닫기">×</button>
+            <img id="lightbox-img" alt="">
+            <p id="lightbox-caption" class="lightbox-caption"></p>
         </div>
     </div>
 
