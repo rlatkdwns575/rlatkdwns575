@@ -898,6 +898,14 @@ button {
     min-width: 0;
 }
 
+.project-briefs {
+    display: contents;
+}
+
+.project-briefs.hidden {
+    display: none;
+}
+
 .case-split {
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.85fr);
@@ -1093,6 +1101,108 @@ button {
 
 .case-copy + .case-copy {
     margin-top: 12px;
+}
+
+.project-block .case-copy + .project-list,
+.project-block .case-copy + .table-scroll,
+.project-block .case-copy + .stack-why,
+.project-block .project-list + .compare-block {
+    margin-top: 16px;
+}
+
+.call-shift {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.call-panel {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 18px 16px;
+    background: #f9fafb;
+}
+
+.call-panel.is-now {
+    background: var(--accent-soft);
+    border-color: transparent;
+}
+
+.call-panel h3 {
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.call-steps {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.call-steps li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+.call-tag {
+    flex: 0 0 64px;
+    padding: 4px 0;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink-soft);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.call-panel.is-now .call-tag {
+    color: var(--accent-ink);
+}
+
+.call-meter {
+    margin-top: 16px;
+}
+
+.call-meter p {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 6px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.call-track {
+    height: 10px;
+    border-radius: 999px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.call-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: #b0b8c1;
+}
+
+.call-panel.is-now .call-fill {
+    background: var(--accent);
+}
+
+.call-note {
+    margin: 14px 0 0;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.7;
 }
 
 .stack-why {
@@ -1484,6 +1594,7 @@ button {
     .case-split,
     .stack-why,
     .stat-row,
+    .call-shift,
     .shot-set.is-board,
     .shot-set.is-slide .shot {
         grid-template-columns: 1fr;

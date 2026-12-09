@@ -190,40 +190,83 @@ const projectData = {
                 note: "휴대폰 캘린더를 연결해 오늘 일정을 읽고, 리프레시와 측정 추천에 반영합니다.",
                 kind: "screen",
                 frame: "phone"
+            },
+            {
+                src: "assets/purihair/setting.jpg",
+                caption: "설정 / 연동",
+                note: "디바이스, 로컬 캘린더, 추천 알림과 소모품 교체 알림을 한곳에서 관리합니다.",
+                kind: "screen",
+                frame: "phone"
+            }
+        ],
+        diagramsTitle: "구조",
+        diagrams: [
+            {
+                src: "assets/purihair/Architecture.png",
+                caption: "아키텍처",
+                note: "앱은 Flutter입니다. 인증과 기록은 Supabase이고, 날씨·캘린더·Gemini는 앱 밖 입력입니다."
+            },
+            {
+                src: "assets/purihair/ERD.png",
+                caption: "ERD",
+                note: "사용자, 기기, 소모품, 측정 결과, 리프레시 세션, 모드, 캘린더 일정을 나눕니다."
             }
         ],
         title: "PuriHair — LG 퓨리헤어",
         summary: "머리카락에 남은 냄새를 향으로 덮지 않고, 공기로 줄이는 LG 퓨리헤어의 앱입니다.",
-        highlights: ["LG DX School 우수상", "홈 · 측정 · 리프레시 · 기록"],
+        highlights: ["LG DX School 우수상", "측정 → 기록"],
         overview: [
-            "LG DX School 5기 1반 5팀 프로젝트입니다. 팀 이름은 정상인소유지이고, 우수상을 받았습니다.",
-            "팀 조사는 전처리 109,403건과 머리 냄새 글 24,196건으로 문제를 좁혔습니다. 설문에서 바로 해결하지 못한 비율은 88.2%였습니다.",
-            "앱의 홈, 측정, 리프레시, 기록과 일정 분류는 제가 구현했습니다."
+            "LG DX School 5기 1반 5팀, 정상인소유지입니다. 우수상을 받았습니다.",
+            "고객이 남긴 글을 AX로 읽어 니즈를 좁혔습니다. 전처리 109,403건 가운데 머리 냄새 글은 24,196건이었고, 설문에서 바로 해결하지 못한 비율은 88.2%였습니다. 향으로 덮는 대신 공기로 줄이는 쪽이 비어 있었습니다.",
+            "LG 퓨리헤어 리프레셔와 연동하는 Flutter 앱입니다. 모발·두피 상태를 측정하고, 측정 결과와 날씨, 캘린더 일정으로 리프레시 모드를 권한 뒤 실행 결과와 사용 기록을 남깁니다. 모드는 규칙이 정하고 문장은 그 이유를 설명하게 두었더니, 추천이 흔들리지 않고 호출도 줄었습니다."
         ],
         role: [
-            "홈, 측정, 리프레시, 기록 화면과 화면 사이 이동을 Flutter로 구현했습니다.",
-            "배터리·필터·향 상태, 날씨 추천, 사용 전후 결과, 기록을 한 흐름으로 이었습니다.",
-            "Gemini로 오늘 일정을 외출, 출근, 운동으로 나눠 추천에 반영했습니다."
+            "feature-first로 아키텍처를 나누고, 홈·측정·리프레시·기록·설정·인증 화면의 MVP를 구현했습니다.",
+            "Supabase Auth, PostgreSQL, Realtime과 data/api 레이어를 설계하고, 측정·리프레시 세션 CRUD를 구현했습니다.",
+            "측정·날씨·캘린더 일정을 읽는 리프레시 추천 파이프라인을 구현했습니다. 모드 선정은 규칙과 fallback으로 내리고, Gemini는 문구만 남겼습니다.",
+            "로컬 캘린더, 루틴 알림 스케줄, 날씨 API를 연결해 환경 기반 추천의 입력을 만들었습니다.",
+            "디자인·기능·어휘를 검수하고, 단위·위젯 테스트와 dart format, flutter analyze, flutter test 검증을 운영했습니다."
         ],
         stackWhy: [
-            { name: "Flutter", why: "홈부터 기록까지 한 모바일 앱으로 구현합니다." },
-            { name: "go_router", why: "진단, 모드 선택, 결과, 기록의 이동 경로를 고정합니다." },
-            { name: "Supabase", why: "로그인 세션과 사용 기록을 저장합니다." },
-            { name: "Gemini API", why: "일정 제목을 외출, 출근, 운동으로 분류합니다." }
+            { name: "Flutter", why: "홈, 측정, 리프레시, 기록, 설정, 인증을 feature-first로 나눕니다." },
+            { name: "Supabase", why: "인증, PostgreSQL, Realtime으로 측정·리프레시 세션을 저장합니다." },
+            { name: "Gemini API", why: "일정을 외출·출근·운동으로 나누고, 추천 배너 문구를 만듭니다." },
+            { name: "OpenWeather · 캘린더", why: "날씨와 휴대폰 일정을 모드 규칙의 입력으로 씁니다." }
         ],
         troubleshooting: [
             {
-                problem: "캘린더 제목만 보고는 어떤 리프레시를 권할지 정할 수 없었습니다.",
-                cause: "외출, 출근, 운동이 일정 제목 한 줄에 섞여 있었습니다.",
-                fix: "Gemini가 일정을 세 상황으로 나누고, 홈 추천과 모드 선택에 넣었습니다.",
-                result: "추천이 날씨뿐 아니라 오늘 일정까지 반영합니다."
+                problem: "모드까지 Gemini에 맡기면 추천 한 번에 모델 호출이 두 번 나갔습니다.",
+                cause: "모드 선정과 배너 문구가 둘 다 생성 호출이었습니다. 같은 측정·날씨·일정이어도 다시 불렀습니다.",
+                fix: "모드는 측정, 날씨, 캘린더 규칙과 fallback이 정합니다. Gemini는 그 모드의 배너 문구만 만듭니다. 같은 서명은 1시간 캐시로 건너뜁니다.",
+                result: "추천 1회당 Gemini 호출이 2번에서 1번으로 줄고, 캐시가 맞으면 0번입니다. 모드는 규칙이 고정합니다."
             }
         ],
+        callShift: {
+            before: {
+                label: "변경 전",
+                steps: [
+                    { tag: "Gemini", text: "모드 선정" },
+                    { tag: "Gemini", text: "추천 문구" }
+                ],
+                count: "2회"
+            },
+            after: {
+                label: "변경 후",
+                steps: [
+                    { tag: "규칙", text: "측정·날씨·일정으로 모드" },
+                    { tag: "Gemini", text: "배너 문구만" },
+                    { tag: "캐시", text: "같은 서명이면 1시간 생략" }
+                ],
+                count: "1회"
+            },
+            note: "막대는 추천 1회당 Gemini 호출 수입니다. 캐시가 맞으면 0회입니다. 모드 선정에 쓰이던 토큰과 응답 대기가 빠지고, 모드는 규칙이 고정합니다."
+        },
         ai: [
             "일정 분류에 Gemini API를 썼습니다. 범주는 외출, 출근, 운동입니다.",
+            "추천 배너 문구도 Gemini가 만듭니다. 모드 선정은 측정·날씨·일정 규칙입니다.",
+            "기기 컨셉 시제품의 모델링 이미지를 생성하는 데 썼습니다.",
             "협업과 코드 유지에는 Cursor Rules와 Codex AGENT.md를 썼습니다. 폴더 구조, 사용 프레임워크, 상태관리, 네이밍, 파일 위치, 공통 컴포넌트 사용을 적어 두고, AI가 그 기준 안에서만 코드를 만들게 했습니다.",
-            "Flutter에 익숙하지 않은 팀원도 기존 구조를 크게 해치지 않는 기능은 이 규칙 안에서 붙일 수 있었고, 사람마다 다른 작성 방식으로 생기는 수정을 줄였습니다.",
-            "109,403건, 24,196건, 88.2%는 팀 문제 정의에 쓰인 수치입니다."
+            "Flutter에 익숙하지 않은 팀원도 기존 구조를 크게 해치지 않는 기능은 이 규칙 안에서 붙일 수 있었고, 사람마다 다른 작성 방식으로 생기는 수정을 줄였습니다."
         ],
         validation: {
             title: "설계 범위",
@@ -231,9 +274,9 @@ const projectData = {
             table: {
                 head: ["항목", "내용"],
                 rows: [
-                    ["앱 흐름", "홈 → 측정 → 리프레시 → 기록"],
-                    ["입력", "모발 냄새·먼지·오염도, 날씨, 로컬 캘린더"],
-                    ["디바이스", "배터리·필터·향 카트리지"],
+                    ["앱 흐름", "측정 → 상태 분석 → 모드 추천 → 리프레시 → 결과 → 기록"],
+                    ["모드", "측정·날씨·일정 규칙, 실패 시 fallback"],
+                    ["문구", "Gemini · 같은 서명은 1시간 캐시"],
                     ["일정 분류", "Gemini · 외출 / 출근 / 운동"]
                 ]
             }
@@ -246,23 +289,24 @@ const projectData = {
     "ax-single-household": {
         category: "AX · Experience Planning",
         logo: "assets/logo/logo-ax.png?v=6",
+        mediaTitle: "설명 장표",
         image: "assets/ax-single-household/cover.jpg",
         imageCaption: "컨셉 표지",
-        imageNote: "한 줄은 ‘당신의 무드, 이웃과 싱크하세요’입니다. 조명이 이웃과 같은 콘텐츠의 분위기를 맞추는 장면입니다.",
+        imageNote: "서비스 한 줄을 보여주는 설명 장표입니다. ‘당신의 무드, 이웃과 싱크하세요’.",
         imageKind: "screen",
         imageFrame: "slide",
         images: [
             {
                 src: "assets/ax-single-household/problem.jpg",
                 caption: "문제와 고객",
-                note: "1인가구의 외로움을 문제로 두고, 생활 태도와 활동 지향으로 고객을 나눈 장표입니다.",
+                note: "1인가구의 외로움과 고객 구분을 설명하는 장표입니다.",
                 kind: "screen",
                 frame: "slide"
             },
             {
                 src: "assets/ax-single-household/concept.jpg",
                 caption: "함께 보기",
-                note: "같은 영상을 함께 보면서 반응을 주고받는 경험입니다. 대상은 가벼운 연결을 원하는 1인가구입니다.",
+                note: "같은 콘텐츠를 함께 보는 핵심 경험을 설명하는 장표입니다.",
                 kind: "screen",
                 frame: "slide"
             }
@@ -271,50 +315,85 @@ const projectData = {
         summary: "혼자 사는 사람의 외로움을, 같이 보고 무드를 맞추는 경험으로 바꾼 LG 기획입니다.",
         highlights: ["텍스트 434,814건", "SBERT · 군집 4"],
         overview: [
-            "WE:SEE는 1인가구가 부담 없이 연결감을 느끼게 하는 감성 경험입니다. 한 줄은 ‘당신의 무드, 이웃과 싱크하세요’입니다.",
-            "커뮤니티와 영상 텍스트 434,814건을 모았습니다. SBERT와 계층 군집으로 고객을 네 집단으로 나눈 뒤, 함께 보기와 무드 싱크로 묶었습니다."
+            "혼자 살아도 완전히 끊기지 않게, 취향이 비슷한 이웃과 같은 콘텐츠를 보고 집 안 무드를 맞추는 LG 경험입니다. 한 줄은 ‘당신의 무드, 이웃과 싱크하세요’.",
+            "무거운 만남 대신 함께 보기, 실시간 반응, 기존 관계 그룹, 무드 싱크로 연결감을 만듭니다."
         ],
         role: [
             "크롤링 코드를 만들어 팀원에게 나누고, 모인 텍스트를 수합했습니다.",
             "전처리 기준을 세우고, 그 기준으로 글을 전처리했습니다.",
-            "임베딩과 군집은 실무를 맡은 팀원과 함께 돌렸고, 성능 비교는 제가 메인으로 했습니다.",
-            "비교 끝에 고른 고객은 가벼운 연결을 원하는 28세 직장인이고, 그 경험은 함께 보기와 무드 싱크입니다."
+            "임베딩과 군집은 실무를 맡은 팀원과 함께 돌렸고, 성능 비교는 제가 메인으로 했습니다."
         ],
-        stackWhy: [
-            { name: "텍스트 전처리", why: "URL, 중복, 너무 짧은 글을 걷어 내고 고객 문장만 남깁니다." },
-            { name: "SBERT", why: "단어 개수 대신 문장 의미로 감정 글을 묶습니다." },
-            { name: "계층 군집", why: "해석이 되는 네 개 집단으로 고객을 나눕니다." },
-            { name: "경험 설계", why: "분석 결과를 함께 보기와 무드 싱크 경험으로 옮깁니다." }
-        ],
-        troubleshooting: [
+        blocks: [
             {
-                problem: "커뮤니티 글만 쌓아 두면 어떤 경험을 만들지가 보이지 않았습니다.",
-                cause: "짧은 글과 잡음이 섞여 누구의 하루인지 갈리지 않았습니다.",
-                fix: "전처리 뒤 임베딩과 군집을 비교하고, SBERT와 계층 군집 4개로 고정했습니다.",
-                result: "혼자 있어도 연결된 기분을 핵심으로 하는 WE:SEE 컨셉이 나왔습니다."
-            }
-        ],
-        aiTitle: "고객 경험·니즈 분석",
-        ai: [
-            "커뮤니티, 댓글, 블로그 글 434,814건을 문장 벡터로 바꾸고 군집으로 나눠, 1인가구의 경험과 니즈를 읽었습니다.",
-            "임베딩은 SBERT, 군집은 계층 군집 4개입니다. 이 집단이 함께 보기와 무드 싱크의 근거입니다."
-        ],
-        compare: {
-            note: "같은 21,066건에서 비교한 상위 5개입니다. 실루엣이 가장 높은 KoSimCSE + HDBSCAN은 노이즈 비율 0.464, 군집 73개라 글을 거의 절반을 빼게 됩니다. 문서를 전부 쓰고 노이즈가 0인 SBERT + Hierarchical을 골랐고, 그 결과로 나눈 최종 집단은 4개입니다.",
-            groups: [
-                {
-                    caption: "상위 5개 조합",
-                    head: ["조합", "전체", "사용", "군집", "noise ratio", "silhouette"],
+                title: "데이터 수집",
+                paragraphs: [
+                    "1인가구의 생활과 외로움이 적힌 글을 모으기 위해 크롤링 코드를 만들어 팀원에게 나눴습니다. 채널은 커뮤니티, 댓글, 블로그, 지식인이고, 키워드는 자취·원룸·혼밥과 외로움·우울·무기력입니다."
+                ],
+                table: {
+                    head: ["구분", "건수", "채널"],
                     rows: [
-                        { cells: ["KoSimCSE + HDBSCAN", "21,066", "11,283", "73", "0.464", "0.594"] },
-                        { cells: ["SBERT + HDBSCAN", "21,066", "13,715", "66", "0.349", "0.530"] },
-                        { cells: ["SBERT + Hierarchical", "21,066", "21,066", "8", "0.000", "0.419"], chosen: true },
-                        { cells: ["KoSimCSE + Hierarchical", "21,066", "21,066", "8", "0.000", "0.362"] },
-                        { cells: ["Doc2Vec + K-Means", "21,066", "21,066", "8", "0.000", "-0.001"] }
+                        ["1인가구 커뮤니티", "118,427", "에브리타임, 네이버 카페, 유튜브"],
+                        ["외로움 감정", "135,980", "디시인사이드, 네이버 카페, 유튜브"],
+                        ["네이버 Open API", "180,407", "블로그, 카페글, 지식인"],
+                        ["합계", "434,814", "세 출처 합계"]
                     ]
                 }
-            ]
-        },
+            },
+            {
+                title: "전처리",
+                paragraphs: [
+                    "모은 글이 고객 경험을 왜곡하지 않도록 전처리 기준을 세우고, 그 기준으로 걸렀습니다. 임베딩 비교에 남은 문서는 21,066건입니다."
+                ],
+                items: [
+                    "URL, HTML 태그, 이모지, 특수문자, 불용어, 중복을 제거했습니다.",
+                    "이미지 위주이거나 너무 짧은 글은 빼냈습니다.",
+                    "Kiwi 형태소 분석으로 명사, 동사, 형용사만 남겼습니다.",
+                    "자취, 외로움처럼 1인가구 맥락의 표현은 따로 정리했습니다."
+                ]
+            },
+            {
+                title: "감성·기회 분석",
+                paragraphs: [
+                    "성능 비교로 SBERT와 계층 군집을 골랐고, 실루엣이 꺾이는 지점에서 집단 수를 4개로 고정했습니다. 네 집단은 관계 지향, 감정 소비, 라이프스타일 지향, 현실 도피입니다.",
+                    "함께 보기, 그룹 시청, 콘텐츠로 잇는 관계는 중요도가 7점대이고 만족도는 3점대입니다. 기회가 가장 큰 자리는 감정 소비 군집의 함께 보기입니다."
+                ],
+                compare: {
+                    note: "같은 21,066건에서 비교한 상위 5개입니다. 실루엣이 가장 높은 KoSimCSE + HDBSCAN은 노이즈 비율 0.464, 군집 73개라 글을 거의 절반을 빼게 됩니다. 문서를 전부 쓰고 노이즈가 0인 SBERT + Hierarchical을 골랐습니다.",
+                    groups: [
+                        {
+                            caption: "상위 5개 조합",
+                            head: ["조합", "전체", "사용", "군집", "noise ratio", "silhouette"],
+                            rows: [
+                                { cells: ["KoSimCSE + HDBSCAN", "21,066", "11,283", "73", "0.464", "0.594"] },
+                                { cells: ["SBERT + HDBSCAN", "21,066", "13,715", "66", "0.349", "0.530"] },
+                                { cells: ["SBERT + Hierarchical", "21,066", "21,066", "8", "0.000", "0.419"], chosen: true },
+                                { cells: ["KoSimCSE + Hierarchical", "21,066", "21,066", "8", "0.000", "0.362"] },
+                                { cells: ["Doc2Vec + K-Means", "21,066", "21,066", "8", "0.000", "-0.001"] }
+                            ]
+                        }
+                    ]
+                }
+            },
+            {
+                title: "페르소나",
+                paragraphs: [
+                    "메인 고객은 관계 지향 집단의 28세 직장인입니다. 혼자 살고, 퇴근 후 집이 적막합니다. 새로운 관계는 부담스럽지만 완전히 혼자인 것도 원하지 않습니다.",
+                    "친구나 가족처럼 무거운 관계보다, 취향이 비슷한 사람과 콘텐츠를 나누는 가벼운 연결을 원합니다."
+                ]
+            },
+            {
+                title: "서비스 정의",
+                paragraphs: [
+                    "WE:SEE는 마음 나눔으로 새로운 관계에 연결감을 찾는 1인가구를 위한 경험입니다. 분석에서 빈 자리였던 함께 보기를 기본 기능으로 두고, 관계와 집 안 분위기로 넓혔습니다."
+                ],
+                features: [
+                    { name: "함께 보기", why: "같은 영상을 보면서 실시간 리액션과 음성으로 반응을 나눕니다." },
+                    { name: "새 관계", why: "주간 루틴과 성향이 비슷한 시청 그룹으로 가벼운 연결을 만듭니다." },
+                    { name: "기존 관계", why: "가족, 친한 친구, 지인 그룹의 일정과 목표를 함께 둡니다." },
+                    { name: "무드 싱크", why: "취향과 행동에 맞춰 콘텐츠, 조명, 음악을 맞추고 친구와 공유합니다." }
+                ]
+            }
+        ],
         links: [
             { label: "GitHub", url: "https://github.com/rlatkdwns575/DCX_Loneliness_Solution" },
             { label: "최종 기획", url: "docs/ax-single-household/1반_4팀_외로운 1인가구를 위한 감성 연결 경험.pdf" }
@@ -334,10 +413,12 @@ const projectHighlights = document.querySelector("#project-highlights");
 const projectLead = document.querySelector("#project-lead");
 const projectLogo = document.querySelector("#project-logo");
 const projectScreens = document.querySelector("#project-screens");
+const projectDiagrams = document.querySelector("#project-diagrams");
 const projectCharts = document.querySelector("#project-charts");
 const projectValidation = document.querySelector("#project-validation");
 const projectOverview = document.querySelector("#project-overview");
 const projectRole = document.querySelector("#project-role");
+const projectBriefs = document.querySelector("#project-briefs");
 const projectStacks = document.querySelector("#project-stacks");
 const projectTroubleshooting = document.querySelector("#project-troubleshooting");
 const projectAi = document.querySelector("#project-ai");
@@ -420,6 +501,8 @@ function renderStory(project) {
         fillList(container, project.role);
     } : null);
 
+    renderBriefs(project);
+
     setSection(projectStacks, "기술 스택", project.stackWhy && project.stackWhy.length ? (container) => {
         const list = el("div", "stack-why");
         project.stackWhy.forEach((item) => {
@@ -447,6 +530,7 @@ function renderStory(project) {
             });
             container.appendChild(grid);
         });
+        if (project.callShift) container.appendChild(renderCallShift(project.callShift));
     } : null);
 
     const hasAnalysis = (project.ai && project.ai.length) || project.compare;
@@ -454,6 +538,117 @@ function renderStory(project) {
         if (project.ai && project.ai.length) fillList(container, project.ai);
         if (project.compare) renderCompare(container, project.compare);
     } : null);
+}
+
+function renderBriefs(project) {
+    projectBriefs.innerHTML = "";
+    if (!project.blocks || !project.blocks.length) {
+        projectBriefs.classList.add("hidden");
+        return;
+    }
+    projectBriefs.classList.remove("hidden");
+    project.blocks.forEach((block) => {
+        const section = el("section", "project-block");
+        section.appendChild(el("h2", null, block.title));
+        (block.paragraphs || []).forEach((paragraph) => section.appendChild(el("p", "case-copy", paragraph)));
+        if (block.items && block.items.length) fillList(section, block.items);
+        if (block.features && block.features.length) {
+            const list = el("div", "stack-why");
+            block.features.forEach((item) => {
+                const row = el("div", "stack-why-row");
+                row.appendChild(el("strong", null, item.name));
+                row.appendChild(el("p", null, item.why));
+                list.appendChild(row);
+            });
+            section.appendChild(list);
+        }
+        if (block.table && block.table.rows) {
+            const table = el("table", "data-table is-wrap");
+            if (block.table.head) {
+                const thead = document.createElement("thead");
+                const headRow = document.createElement("tr");
+                block.table.head.forEach((head) => headRow.appendChild(el("th", null, head)));
+                thead.appendChild(headRow);
+                table.appendChild(thead);
+            }
+            const tbody = document.createElement("tbody");
+            block.table.rows.forEach((cells) => {
+                const tr = document.createElement("tr");
+                cells.forEach((cell) => tr.appendChild(el("td", null, cell)));
+                tbody.appendChild(tr);
+            });
+            table.appendChild(tbody);
+            const scroll = el("div", "table-scroll");
+            scroll.appendChild(table);
+            section.appendChild(scroll);
+        }
+        if (block.compare) renderCompare(section, block.compare);
+        projectBriefs.appendChild(section);
+    });
+}
+
+function renderCallShift(shift) {
+    const wrap = el("div", "call-shift");
+    [
+        [shift.before, ""],
+        [shift.after, " is-now"]
+    ].forEach(([panel, extra]) => {
+        const card = el("div", "call-panel" + extra);
+        card.appendChild(el("h3", null, panel.label));
+        const steps = el("ol", "call-steps");
+        panel.steps.forEach((step) => {
+            const li = document.createElement("li");
+            li.appendChild(el("span", "call-tag", step.tag));
+            li.appendChild(document.createTextNode(step.text));
+            steps.appendChild(li);
+        });
+        card.appendChild(steps);
+        const meter = el("div", "call-meter");
+        const label = el("p", null, "");
+        label.appendChild(document.createTextNode("추천 1회당 Gemini 호출"));
+        label.appendChild(el("span", null, panel.count));
+        meter.appendChild(label);
+        const track = el("div", "call-track");
+        const fill = el("span", "call-fill");
+        fill.style.width = panel.count === "1회" ? "50%" : "100%";
+        track.appendChild(fill);
+        meter.appendChild(track);
+        card.appendChild(meter);
+        wrap.appendChild(card);
+    });
+    const block = el("div", null);
+    block.appendChild(wrap);
+    if (shift.note) block.appendChild(el("p", "call-note", shift.note));
+    return block;
+}
+
+function renderDiagrams(project) {
+    projectDiagrams.innerHTML = "";
+    const items = project.diagrams || [];
+    if (!items.length) {
+        projectDiagrams.classList.add("hidden");
+        return;
+    }
+    projectDiagrams.classList.remove("hidden");
+    projectDiagrams.appendChild(el("h2", null, project.diagramsTitle || "구조"));
+    const list = el("div", "shot-set is-board");
+    items.forEach((item) => {
+        const figure = mediaFigure(item, project);
+        figure.classList.add("chart-figure");
+        figure.tabIndex = 0;
+        figure.setAttribute("role", "button");
+        figure.setAttribute("aria-label", (item.caption || "구조") + " 확대");
+        const open = () => openLightbox(item, figure);
+        figure.addEventListener("click", open);
+        figure.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                open();
+            }
+        });
+        list.appendChild(figure);
+    });
+    projectDiagrams.appendChild(list);
 }
 
 function renderCompare(container, compare) {
@@ -600,7 +795,7 @@ function renderMedia(project) {
         projectScreens.classList.add("hidden");
     } else {
         projectScreens.classList.remove("hidden");
-        projectScreens.appendChild(el("h2", null, "화면"));
+        projectScreens.appendChild(el("h2", null, project.mediaTitle || "화면"));
         const frames = [];
         screens.forEach((item) => {
             const frame = item.frame || "board";
@@ -662,6 +857,7 @@ function renderProject(project) {
     fillLinks(projectLinks, project.links);
     renderStory(project);
     renderMedia(project);
+    renderDiagrams(project);
     renderValidation(projectValidation, project.validation);
 }
 
