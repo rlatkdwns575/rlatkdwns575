@@ -291,11 +291,37 @@ const projectData = {
                 result: "혼자 있어도 연결된 기분을 핵심으로 하는 WE:SEE 컨셉이 나왔습니다."
             }
         ],
+        aiTitle: "고객 경험·니즈 분석",
         ai: [
-            "문장 임베딩은 SBERT, 군집은 계층 군집을 썼고 집단은 4개입니다.",
-            "TF-IDF, Doc2Vec, KoSimCSE와 HDBSCAN, K-Means를 비교한 뒤 해석이 되는 조합을 골랐습니다.",
-            "그 집단이 함께 보기, 실시간 반응, 취향 연결 경험의 근거입니다."
+            "커뮤니티, 댓글, 블로그 글 434,814건을 문장 벡터로 바꾸고 군집으로 나눠, 1인가구의 경험과 니즈를 읽었습니다.",
+            "임베딩은 SBERT, 군집은 계층 군집 4개입니다. 이 집단이 함께 보기와 무드 싱크의 근거입니다."
         ],
+        compare: {
+            note: "Silhouette score와 noise ratio를 함께 보고, 집단이 고객 경험으로 읽히는 조합을 골랐습니다.",
+            groups: [
+                {
+                    caption: "임베딩",
+                    head: ["방법", "글을 숫자로 바꾸는 방식", "선택"],
+                    rows: [
+                        ["TF-IDF", "단어가 그 글에서 얼마나 도드라지는지", "비교"],
+                        ["Doc2Vec", "글 하나를 벡터 하나로 학습", "비교"],
+                        ["SBERT", "문장 의미가 가까운 글을 가깝게 둠", "최종"],
+                        ["KoBERT", "한국어 문장 모델로 임베딩", "비교"],
+                        ["KoSimCSE", "문장 유사도로 임베딩", "비교"]
+                    ]
+                },
+                {
+                    caption: "군집",
+                    head: ["방법", "집단을 나누는 방식", "선택"],
+                    rows: [
+                        ["HDBSCAN", "밀도가 높은 덩어리만 남기고 나머지는 노이즈", "비교"],
+                        ["DBSCAN", "밀도 기준으로 이웃을 묶음", "비교"],
+                        ["K-Means", "정한 개수의 중심에 글을 나눔", "비교"],
+                        ["Hierarchical Clustering", "가까운 글부터 묶어 집단 수를 고름", "최종 · 4개"]
+                    ]
+                }
+            ]
+        },
         links: [
             { label: "GitHub", url: "https://github.com/rlatkdwns575/DCX_Loneliness_Solution" },
             { label: "최종 기획", url: "docs/ax-single-household/1반_4팀_외로운 1인가구를 위한 감성 연결 경험.pdf" }
@@ -430,9 +456,42 @@ function renderStory(project) {
         });
     } : null);
 
-    setSection(projectAi, "AI를 쓴 곳", project.ai && project.ai.length ? (container) => {
-        fillList(container, project.ai);
+    const hasAnalysis = (project.ai && project.ai.length) || project.compare;
+    setSection(projectAi, project.aiTitle || "AI를 쓴 곳", hasAnalysis ? (container) => {
+        if (project.ai && project.ai.length) fillList(container, project.ai);
+        if (project.compare) renderCompare(container, project.compare);
     } : null);
+}
+
+function renderCompare(container, compare) {
+    (compare.groups || []).forEach((group) => {
+        const block = el("div", "compare-block");
+        if (group.caption) block.appendChild(el("h3", null, group.caption));
+        const table = el("table", "data-table is-wrap");
+        if (group.head) {
+            const thead = document.createElement("thead");
+            const tr = document.createElement("tr");
+            group.head.forEach((head) => tr.appendChild(el("th", null, head)));
+            thead.appendChild(tr);
+            table.appendChild(thead);
+        }
+        const tbody = document.createElement("tbody");
+        (group.rows || []).forEach((cells) => {
+            const tr = document.createElement("tr");
+            cells.forEach((cell, index) => {
+                const td = el("td", null, cell);
+                if (index === cells.length - 1 && String(cell).indexOf("최종") === 0) td.classList.add("is-after");
+                tr.appendChild(td);
+            });
+            tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        const scroll = el("div", "table-scroll");
+        scroll.appendChild(table);
+        block.appendChild(scroll);
+        container.appendChild(block);
+    });
+    if (compare.note) container.appendChild(el("p", "metric-note", compare.note));
 }
 
 function renderValidation(container, validation) {

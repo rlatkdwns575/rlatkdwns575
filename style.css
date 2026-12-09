@@ -276,6 +276,7 @@ button {
 .facts dd {
     margin: 0;
     color: var(--ink);
+    font-family: var(--sans);
     font-weight: 600;
     text-align: right;
 }
@@ -919,6 +920,21 @@ button {
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--ink);
+}
+
+.compare-block {
+    margin-top: 22px;
+}
+
+.compare-block h3 {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.data-table.is-wrap td {
+    white-space: normal;
 }
 
 .shot-set + .shot-set {
