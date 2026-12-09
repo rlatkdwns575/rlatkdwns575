@@ -1,0 +1,4 @@
+# Publish README files only. PDFs, decks, and videos stay on this machine.
+docs/**
+!docs/**/
+!docs/**/README.md
