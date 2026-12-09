@@ -294,9 +294,7 @@ const projectData = {
             {
                 title: "데이터 수집",
                 figure: {
-                    src: "assets/ax-single-household/slide-collect.jpg",
-                    caption: "데이터 수집",
-                    note: "1인가구 커뮤니티, 외로움 감정, 네이버 Open API 세 묶음입니다."
+                    src: "assets/ax-single-household/slide-collect.jpg"
                 },
                 paragraphs: [
                     "1인가구의 생활과 외로움이 적힌 글을 모으기 위해 크롤링 코드를 만들어 팀원에게 나눴습니다. 채널은 커뮤니티, 댓글, 블로그, 지식인이고, 키워드는 자취·원룸·혼밥과 외로움·우울·무기력입니다."
@@ -314,9 +312,7 @@ const projectData = {
             {
                 title: "전처리",
                 figure: {
-                    src: "assets/ax-single-household/slide-preprocess.jpg",
-                    caption: "전처리",
-                    note: "기본 전처리, 불용어 제거, 형태소 분리 기준입니다."
+                    src: "assets/ax-single-household/slide-preprocess.jpg"
                 },
                 paragraphs: [
                     "모은 글이 고객 경험을 왜곡하지 않도록 전처리 기준을 세우고, 그 기준으로 걸렀습니다. 임베딩 비교에 남은 문서는 21,066건입니다."
@@ -329,18 +325,13 @@ const projectData = {
                 ]
             },
             {
-                title: "감성·기회 분석",
-                figure: {
-                    src: "assets/ax-single-household/slide-opportunity.jpg",
-                    caption: "감성·기회 분석",
-                    note: "중요도는 높고 만족도는 낮은 함께 보기가 기회입니다."
-                },
+                title: "임베딩·군집",
                 paragraphs: [
-                    "성능 비교로 SBERT와 계층 군집을 골랐고, 실루엣이 꺾이는 지점에서 집단 수를 4개로 고정했습니다. 네 집단은 관계 지향, 감정 소비, 라이프스타일 지향, 현실 도피입니다.",
-                    "함께 보기, 그룹 시청, 콘텐츠로 잇는 관계는 중요도가 7점대이고 만족도는 3점대입니다. 기회가 가장 큰 자리는 감정 소비 군집의 함께 보기입니다."
+                    "전처리한 21,066건으로 임베딩과 군집을 비교했습니다. 실루엣이 가장 높은 KoSimCSE + HDBSCAN은 노이즈 비율 0.464, 군집 73개라 글을 거의 절반을 빼게 됩니다.",
+                    "문서를 전부 쓰고 노이즈가 0인 SBERT + Hierarchical을 골랐습니다. 실루엣이 꺾이는 지점에서 집단 수를 4개로 고정했고, 네 집단은 관계 지향, 감정 소비, 라이프스타일 지향, 현실 도피입니다."
                 ],
                 compare: {
-                    note: "같은 21,066건에서 비교한 상위 5개입니다. 실루엣이 가장 높은 KoSimCSE + HDBSCAN은 노이즈 비율 0.464, 군집 73개라 글을 거의 절반을 빼게 됩니다. 문서를 전부 쓰고 노이즈가 0인 SBERT + Hierarchical을 골랐습니다.",
+                    note: "같은 21,066건에서 비교한 상위 5개입니다. 고른 조합은 SBERT + Hierarchical입니다.",
                     groups: [
                         {
                             caption: "상위 5개 조합",
@@ -357,26 +348,31 @@ const projectData = {
                 }
             },
             {
-                title: "페르소나",
+                title: "감성·기회 분석",
                 figure: {
-                    src: "assets/ax-single-household/slide-persona.jpg",
-                    caption: "페르소나",
-                    note: "가벼운 연결을 원하는 28세 직장인입니다."
+                    src: "assets/ax-single-household/slide-opportunity.jpg"
                 },
                 paragraphs: [
-                    "메인 고객은 관계 지향 집단의 28세 직장인입니다. 혼자 살고, 퇴근 후 집이 적막합니다. 새로운 관계는 부담스럽지만 완전히 혼자인 것도 원하지 않습니다.",
-                    "친구나 가족처럼 무거운 관계보다, 취향이 비슷한 사람과 콘텐츠를 나누는 가벼운 연결을 원합니다."
+                    "함께 보기, 그룹 시청, 콘텐츠로 잇는 관계는 중요도가 7점대이고 만족도는 3점대입니다. 기회가 가장 큰 자리는 감정 소비 군집의 함께 보기입니다."
+                ]
+            },
+            {
+                title: "페르소나",
+                figure: {
+                    src: "assets/ax-single-household/slide-persona.jpg"
+                },
+                paragraphs: [
+                    "관계 지향 집단의 메인 고객은 28세 여성 진재희입니다. 대기업 신입 사원이고, 혼자 자취를 시작한 초보입니다.",
+                    "낮가리는 E이고 서울에는 아직 친구가 없습니다. 퇴근 후 집이 적막하지만 새로운 관계는 부담스럽고, 취향이 비슷한 사람과 콘텐츠를 나누는 가벼운 연결을 원합니다."
                 ]
             },
             {
                 title: "서비스 정의",
                 figure: {
-                    src: "assets/ax-single-household/slide-service.jpg",
-                    caption: "서비스 정의",
-                    note: "함께 보기, 새 관계, 기존 관계, 무드 싱크를 한 경험으로 묶습니다."
+                    src: "assets/ax-single-household/slide-service.jpg"
                 },
                 paragraphs: [
-                    "WE:SEE는 마음 나눔으로 새로운 관계에 연결감을 찾는 1인가구를 위한 경험입니다. 분석에서 빈 자리였던 함께 보기를 기본 기능으로 두고, 관계와 집 안 분위기로 넓혔습니다."
+                    "서비스 정의는 마음 나눔으로 새로운 관계와 연결점을 찾는 1인가구입니다. 빈 자리였던 함께 보기를 기본으로 두고, 가벼운 관계와 기존 관계, 집 안 무드로 넓혔습니다."
                 ],
                 features: [
                     { name: "함께 보기", why: "같은 영상을 보면서 실시간 리액션과 음성으로 반응을 나눕니다." },
@@ -546,9 +542,13 @@ function renderBriefs(project) {
         section.appendChild(el("h2", null, block.title));
         (block.paragraphs || []).forEach((paragraph) => section.appendChild(el("p", "case-copy", paragraph)));
         if (block.figure) {
-            const figure = mediaFigure(block.figure, project);
-            figure.classList.add("brief-figure");
-            bindZoom(figure, block.figure);
+            const figure = el("figure", "shot brief-figure");
+            const img = document.createElement("img");
+            img.src = block.figure.src;
+            img.alt = block.title;
+            img.loading = "lazy";
+            figure.appendChild(img);
+            bindZoom(figure, { src: block.figure.src, caption: block.title });
             section.appendChild(figure);
         }
         if (block.items && block.items.length) fillList(section, block.items);
