@@ -852,7 +852,6 @@ button {
 
 .project-summary {
     margin: 18px 0 16px;
-    max-width: 66ch;
     font-size: 18px;
     line-height: 1.65;
     color: var(--ink);
@@ -1093,7 +1092,6 @@ button {
 
 .case-copy {
     margin: 0;
-    max-width: 68ch;
     color: var(--ink-soft);
     font-size: 16px;
     line-height: 1.75;
