@@ -62,10 +62,11 @@
 > **Local Ollama coach that looks up experience and application records while it writes**
 
 * 📚 Stores experience, essays, interviews, and applications as reusable career records
-* 🪟 Windows app generates with local Ollama `qwen3.8:27b`. `jaso-coach` is the coach name, and the four style names are output formats
+* 🧠 Trained a QLoRA adapter on `Qwen/Qwen3-4B` (4-bit NF4, rank 16) with assistant-token loss. The app generates with local Ollama `qwen3.8:27b`
+* 🗂️ ART tasks follow the screen: experience notes, master essay, interview, and job application. The system prompt adds language, task, fact rules, lookup tools, and output format
+* 🪟 `Jaso-Balance`, `Jaso-Evidence`, `Jaso-Insight`, and `Jaso-Scan` change only the output contract on the same `qwen3.8:27b` model
 * 🔁 During generation, the client calls FastAPI up to twice to look up experience cards or application records, then continues the answer from those facts
-* 🎯 Evidence output leaves numbers that are not in the looked-up facts as unfilled
-* 📱 Flutter client and FastAPI handle auth, career data, prompts, and the lookup tools
+* 📏 Evaluation keeps factuality separate from fit, structure, blank handling, format retention, and blinded human preference. A factuality regression fails the run even if other scores rise
 
 **Tech Stack**
 
