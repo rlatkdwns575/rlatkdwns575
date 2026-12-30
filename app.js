@@ -44,54 +44,63 @@ const projectData = {
         ],
         blocks: [
             {
-                title: "QLoRA 학습",
+                title: "모델 구조",
                 paragraphs: [
-                    "학습 베이스는 Qwen/Qwen3-4B입니다. 4bit NF4로 양자화하고, LoRA는 rank 16, alpha 32, dropout 0.05입니다. 대상은 attention과 MLP의 q, k, v, o, gate, up, down입니다.",
-                    "손실은 assistant가 말한 토큰만 계산합니다. 2 epoch, 학습률 1e-4, 시퀀스 4096, 유효 배치 16이고, 24GB GPU에서 학습합니다. 앱이 생성하는 모델은 qwen3.8:27b 하나입니다."
+                    "앱은 qwen3.8:27b 하나로 생성합니다. 학습은 Qwen3-4B에 QLoRA를 적용했고, 화면의 ART 과제와 출력 형식은 시스템 프롬프트로 나눕니다."
                 ],
-                table: {
-                    head: ["항목", "값"],
-                    rows: [
-                        ["베이스", "Qwen/Qwen3-4B"],
-                        ["양자화", "4bit NF4, double quant, bf16"],
-                        ["LoRA", "rank 16, alpha 32, dropout 0.05"],
-                        ["학습", "2 epoch, lr 1e-4, seq 4096, 유효 배치 16"],
-                        ["데이터 게이트", "train 200행, val 20행, 행동 태스크 35% 이상"]
-                    ]
-                }
-            },
-            {
-                title: "ART 과제",
-                paragraphs: [
-                    "화면이 고르는 ART 과제는 경험 정리, 마스터 자소서, 면접, 채용·지원입니다. 시스템 프롬프트는 언어, 과제, 사실 규칙, 조회 도구, 출력 형식 순으로 붙습니다."
-                ],
-                table: {
-                    head: ["과제", "모드", "하는 일"],
-                    rows: [
-                        ["경험 정리", "experienceSpec", "메모를 표로 바꾸고, 빠진 기간·역할·결과·도구를 질문합니다."],
-                        ["마스터 자소서", "masterResume", "선택한 경험만으로 문항 초안을 쓰고, 카드에 없는 수치를 빼고 고칩니다."],
-                        ["면접", "interview", "예상 질문, 답변 초안, 꼬리 질문 위험, 빈 정보를 말합니다."],
-                        ["채용·지원", "jobApplication", "저장된 지원 기록과 붙인 공고만 정리하고, 저장된 경험만 연결합니다."]
-                    ]
-                }
-            },
-            {
-                title: "출력 형식",
-                paragraphs: [
-                    "채팅에서 고르는 Jaso-Balance, Jaso-Evidence, Jaso-Insight, Jaso-Scan은 호출 모델이 바뀌는 이름이 아닙니다. 같은 qwen3.8:27b에 출력 형식 문장만 붙입니다. 사실은 유지하고, 강조하는 형식만 바꿉니다."
-                ],
-                features: [
-                    { name: "Jaso-Balance", why: "사실을 고정하고, 문항 적합성과 의미를 면접에서 방어 가능하게 씁니다." },
-                    { name: "Jaso-Evidence", why: "수치, 이전과 이후, 역할, 결과 순서로 씁니다. 없는 숫자는 미입력으로 두고, 해석은 한 줄입니다." },
-                    { name: "Jaso-Insight", why: "상황 판단, 배운 점, 직무 연결을 드러냅니다. 입력에 없는 사실과 수치는 만들지 않습니다." },
-                    { name: "Jaso-Scan", why: "두괄식, 개조식, 목록으로 정리하고 수식어를 줄입니다." }
+                groups: [
+                    {
+                        title: "QLoRA",
+                        paragraphs: [
+                            "베이스는 Qwen/Qwen3-4B입니다. 4bit NF4, rank 16, alpha 32이고, 손실은 assistant 토큰만 계산합니다."
+                        ],
+                        table: {
+                            head: ["항목", "값"],
+                            rows: [
+                                ["양자화", "4bit NF4, double quant, bf16"],
+                                ["LoRA", "rank 16, alpha 32, dropout 0.05"],
+                                ["대상", "q, k, v, o, gate, up, down"],
+                                ["학습", "2 epoch, lr 1e-4, seq 4096, 유효 배치 16"],
+                                ["데이터 게이트", "train 200행, val 20행, 행동 태스크 35% 이상"]
+                            ]
+                        }
+                    },
+                    {
+                        title: "ART 과제",
+                        paragraphs: [
+                            "시스템 프롬프트는 언어, 과제, 사실 규칙, 조회 도구, 출력 형식 순으로 붙습니다."
+                        ],
+                        table: {
+                            head: ["과제", "하는 일"],
+                            rows: [
+                                ["경험 정리", "메모를 표로 바꾸고, 빠진 기간·역할·결과·도구를 질문합니다."],
+                                ["마스터 자소서", "선택한 경험만으로 문항 초안을 쓰고, 카드에 없는 수치를 빼고 고칩니다."],
+                                ["면접", "예상 질문, 답변 초안, 꼬리 질문 위험, 빈 정보를 말합니다."],
+                                ["채용·지원", "저장된 지원 기록과 붙인 공고만 정리하고, 저장된 경험만 연결합니다."]
+                            ]
+                        }
+                    },
+                    {
+                        title: "출력 형식",
+                        paragraphs: [
+                            "Jaso-Balance, Jaso-Evidence, Jaso-Insight, Jaso-Scan은 같은 qwen3.8:27b의 출력 형식입니다. 사실은 유지하고, 강조만 바꿉니다."
+                        ],
+                        table: {
+                            head: ["형식", "쓰는 방식"],
+                            rows: [
+                                ["Jaso-Balance", "사실을 고정하고, 문항 적합성과 의미를 면접에서 방어 가능하게 씁니다."],
+                                ["Jaso-Evidence", "수치, 이전과 이후, 역할, 결과 순서로 씁니다. 없는 숫자는 미입력으로 두고, 해석은 한 줄입니다."],
+                                ["Jaso-Insight", "상황 판단, 배운 점, 직무 연결을 드러냅니다. 입력에 없는 사실과 수치는 만들지 않습니다."],
+                                ["Jaso-Scan", "두괄식, 개조식, 목록으로 정리하고 수식어를 줄입니다."]
+                            ]
+                        }
+                    }
                 ]
             },
             {
                 title: "평가",
                 paragraphs: [
-                    "이전 평가는 사실성, 문항 적합성, 구조를 봤습니다. 지금은 사실성 위반율을 다른 점수와 합치지 않고, 빈칸 처리율, 과제 적합률, 형식 유지율, 사람 선호, 평가자 간 일치를 따로 봅니다.",
-                    "통과 조건은 사실성입니다. 선호나 형식 점수가 올라도 사실성 위반율이 오르면 통과로 두지 않습니다. EvalOpt는 평가 규칙만 고치고, 모델 가중치는 바꾸지 않습니다. 저장소에는 학습 전후 점수표가 없습니다."
+                    "이전 평가는 사실성, 문항 적합성, 구조를 봤습니다. 지금은 사실성 위반율을 다른 점수와 합치지 않고, 빈칸 처리율, 과제 적합률, 형식 유지율, 사람 선호, 평가자 간 일치를 따로 봅니다. 통과 조건은 사실성이고, EvalOpt는 평가 규칙만 고칩니다."
                 ],
                 table: {
                     head: ["지표", "보는 것"],
@@ -124,7 +133,7 @@ const projectData = {
         ai: [
             "Windows 앱의 jaso-coach가 이 PC의 Ollama qwen3.8:27b로 자소서와 면접 답을 생성합니다.",
             "생성 중 경험 조회나 지원 기록 조회가 나오면 FastAPI가 해당 기록을 읽고, 답을 이어갑니다. 조회는 최대 2회입니다.",
-            "jaso-balance, jaso-evidence, jaso-insight, jaso-scan은 모델이 아니라 출력 형식입니다. Evidence는 카드에 없는 숫자를 미입력으로 둡니다."
+            "Evidence 형식은 카드에 없는 숫자를 미입력으로 둡니다."
         ],
         links: [
             { label: "앱 레포", url: "https://github.com/rlatkdwns575/JASOSUPPORTER" },
@@ -622,6 +631,27 @@ function renderStory(project) {
     } : null);
 }
 
+function appendBriefTable(section, tableData) {
+    const table = el("table", "data-table is-wrap");
+    if (tableData.head) {
+        const thead = document.createElement("thead");
+        const headRow = document.createElement("tr");
+        tableData.head.forEach((head) => headRow.appendChild(el("th", null, head)));
+        thead.appendChild(headRow);
+        table.appendChild(thead);
+    }
+    const tbody = document.createElement("tbody");
+    tableData.rows.forEach((cells) => {
+        const tr = document.createElement("tr");
+        cells.forEach((cell) => tr.appendChild(el("td", null, cell)));
+        tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    const scroll = el("div", "table-scroll");
+    scroll.appendChild(table);
+    section.appendChild(scroll);
+}
+
 function renderBriefs(project) {
     projectBriefs.innerHTML = "";
     if (!project.blocks || !project.blocks.length) {
@@ -654,26 +684,14 @@ function renderBriefs(project) {
             });
             section.appendChild(list);
         }
-        if (block.table && block.table.rows) {
-            const table = el("table", "data-table is-wrap");
-            if (block.table.head) {
-                const thead = document.createElement("thead");
-                const headRow = document.createElement("tr");
-                block.table.head.forEach((head) => headRow.appendChild(el("th", null, head)));
-                thead.appendChild(headRow);
-                table.appendChild(thead);
-            }
-            const tbody = document.createElement("tbody");
-            block.table.rows.forEach((cells) => {
-                const tr = document.createElement("tr");
-                cells.forEach((cell) => tr.appendChild(el("td", null, cell)));
-                tbody.appendChild(tr);
-            });
-            table.appendChild(tbody);
-            const scroll = el("div", "table-scroll");
-            scroll.appendChild(table);
-            section.appendChild(scroll);
-        }
+        if (block.table && block.table.rows) appendBriefTable(section, block.table);
+        (block.groups || []).forEach((group) => {
+            const wrap = el("div", "brief-group");
+            if (group.title) wrap.appendChild(el("h3", null, group.title));
+            (group.paragraphs || []).forEach((paragraph) => wrap.appendChild(el("p", "case-copy", paragraph)));
+            if (group.table && group.table.rows) appendBriefTable(wrap, group.table);
+            section.appendChild(wrap);
+        });
         if (block.compare) renderCompare(section, block.compare);
         projectBriefs.appendChild(section);
     });

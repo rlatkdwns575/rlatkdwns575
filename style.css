@@ -1113,6 +1113,21 @@ button {
     margin-top: 16px;
 }
 
+.brief-group {
+    margin-top: 22px;
+}
+
+.brief-group h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.brief-group .case-copy {
+    margin-bottom: 12px;
+}
+
 .brief-figure {
     margin: 0;
 }
