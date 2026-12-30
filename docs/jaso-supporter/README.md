@@ -2,10 +2,10 @@
 
 취업 준비생이 경험·스펙을 구조화하고 마스터 자소서·면접·지원 기록으로 재사용하는 Flutter + FastAPI 워크스페이스입니다.
 
-패키지 이름은 `chatgptmini`, 표시 이름은 **JasoSupporter**입니다.  
-AI 생성은 **로컬 Ollama 파인튜닝 모델 `jaso-coach`** 를 사용합니다 (Google Gemini 불필요).
+패키지 이름은 `jasosupporter`, 표시 이름은 **JasoSupporter**입니다.  
+코칭은 Windows 앱이 이 PC의 Ollama 고정 모델 `qwen3.8:27b`로 생성합니다. `jaso-coach`는 코치 이름입니다.
 
-학습·Gold 데이터는 형제 레포 [jasosupporter-ml](../jasosupporter-ml)에서 수행합니다.
+학습·평가는 형제 레포 [jasosupporter-ml](https://github.com/rlatkdwns575/jasosupporter-ml)에서 수행합니다. 앱이 생성하는 모델은 `qwen3.8:27b`입니다.
 
 ## 프로젝트 개요
 
@@ -13,36 +13,36 @@ AI 생성은 **로컬 Ollama 파인튜닝 모델 `jaso-coach`** 를 사용합니
 |------|------|
 | Experience | 사실 창고 (STAR-like). 자소서 문장 아님 |
 | Master Essay | Q1–Q6 두괄식 5단. 선택 경험 사실만 인용 |
-| 추론 | FastAPI → Ollama `jaso-coach` (SSE) |
-| 학습 | `jasosupporter-ml` QLoRA → `ollama create jaso-coach` |
+| 추론 | Windows 앱 → 이 PC의 Ollama `qwen3.8:27b` |
+| 조회 도구 | 생성 중 FastAPI `lookup_experience`, `lookup_application` (최대 2회) |
 
 ## 아키텍처
 
 ```text
 Flutter (Riverpod)
-  → ApiClient (JWT Bearer 또는 soft X-User-Id + SSE)
-  → FastAPI
-       ├─ Auth (JWT register/login)
-       ├─ SQLite / PostgreSQL (career_documents + auth_users + chat rooms)
-       └─ Ollama (jaso-coach: 로컬 파인튜닝 자소서 코치)
+  → ApiClient (JWT Bearer 또는 soft X-User-Id)
+  → FastAPI (프롬프트, 경험·지원 조회 도구, CRUD, 채팅방)
+Windows 코칭
+  → 이 PC의 Ollama 고정 모델 qwen3.8:27b
+  → 생성 중 조회 도구 최대 2회
 ```
 
 | 구분 | 담당 |
 |------|------|
-| Ollama 모델 | 로컬 `jaso-coach` (ML 레포에서 학습·create) |
-| 시스템 프롬프트·경험 컨텍스트 | 서버 (선택 경험 카드) |
+| Windows 코칭 | 이 PC의 Ollama. 코치 이름 `jaso-coach` |
+| 시스템 프롬프트·경험 컨텍스트 | 서버가 선택한 경험 카드로 조합 |
+| 조회 도구 | `POST /chat/tool` 의 `lookup_experience`, `lookup_application` |
 | 커리어 데이터·채팅방 | 서버 DB |
-| JWT 세션 | Flutter `AuthSession` (SharedPreferences) |
 
 ## 실행
 
-### 0) Ollama + jaso-coach
+### 0) 이 PC의 Ollama
 
 ```bash
 # Ollama 설치 후
 ollama serve
-# 학습·create: jasosupporter-ml README 참고
-ollama list   # jaso-coach 확인
+ollama pull qwen3.8:27b
+ollama list   # qwen3.8:27b 확인
 ```
 
 CUDA 오류가 나면 CPU/Vulkan으로 `OLLAMA_HOST=127.0.0.1:11435 ollama serve` 후  
@@ -55,7 +55,7 @@ cd backend
 python -m venv .venv
 # Windows: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-copy .env.example .env   # LLM_PROVIDER=ollama, OLLAMA_MODEL=jaso-coach, JWT_SECRET
+copy .env.example .env   # LLM_PROVIDER=ollama, OLLAMA_MODEL=qwen3.8:27b, JWT_SECRET
 uvicorn app.main:app --reload --port 8000
 ```
 
@@ -98,6 +98,8 @@ python -m eval.generation_eval
 | `POST /auth/register`, `/auth/login`, `GET /auth/me` | JWT 인증 |
 | `GET/POST/DELETE /experiences` | 경험 CRUD (로컬 DB) |
 | career CRUD | spec / essay / application / interview |
+| `POST /chat/prompt` | Windows 코칭용 프롬프트 |
+| `POST /chat/tool` | 경험 카드·지원 기록 조회 도구 |
 | `POST /chat` | AI SSE (공식, Ollama) |
 | `GET/POST/DELETE /chat-rooms` | 코치 대화 영속화 |
 | `POST /essay/draft\|full-review` | `/chat` 편의 래퍼 |

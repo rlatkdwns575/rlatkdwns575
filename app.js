@@ -3,40 +3,66 @@ const projectData = {
         category: "AI Agent · Full Stack",
         logo: "assets/logo/logo-jaso.png?v=6",
         title: "JasoSupporter — 자소서·커리어 AI 코치",
-        summary: "경험을 사실 카드로 남기고, 그 카드에 적힌 내용만으로 자소서와 면접 답을 쓰는 로컬 AI 코치입니다.",
-        highlights: ["로컬 모델 jaso-coach", "Qwen3-1.7B · QLoRA"],
+        summary: "경험을 사실 카드로 남기고, 로컬 Ollama가 생성하는 동안 그 카드와 지원 기록을 조회해 자소서와 면접 답을 이어가는 코치입니다.",
+        highlights: ["로컬 Ollama qwen3.8:27b", "조회 도구 최대 2회"],
+        image: "assets/jasosupporter/Jasosupporter_home.png",
+        imageCaption: "홈",
+        imageNote: "경험, 자소서, 면접, 지원 현황과 코칭 입력을 한 화면에서 봅니다.",
+        imageFrame: "board",
+        images: [
+            {
+                src: "assets/jasosupporter/jasosupporter_experience.png",
+                caption: "경험 정리",
+                note: "학력, 경력, 어학, 경험을 사실 카드로 남깁니다.",
+                kind: "screen",
+                frame: "board"
+            },
+            {
+                src: "assets/jasosupporter/jasosupporter_master.png",
+                caption: "마스터 자소서",
+                note: "문항별로 초안을 쓰고, 경험 사실에 맞춰 다듬습니다.",
+                kind: "screen",
+                frame: "board"
+            },
+            {
+                src: "assets/jasosupporter/jasosupporter_interview.png",
+                caption: "면접 대비",
+                note: "예상 질문과 답변 초안을 경험 근거로 준비합니다.",
+                kind: "screen",
+                frame: "board"
+            }
+        ],
         overview: [
-            "경험과 스펙을 카드로 저장하면, 그 카드가 마스터 자소서, 포트폴리오, 면접 답, 지원 기록으로 이어집니다.",
-            "문장은 로컬 모델 jaso-coach가 씁니다. Qwen3-1.7B를 QLoRA로 학습했고, 학습 코드는 jasosupporter-ml에 있습니다."
+            "경험과 스펙을 카드로 저장하면, 그 카드가 마스터 자소서, 면접 답, 지원 기록으로 이어집니다.",
+            "Windows 앱이 이 PC의 Ollama로 문장을 생성합니다. 생성 중 경험 카드나 지원 기록이 필요하면 FastAPI로 최대 2회 조회하고, 조회한 사실로 답을 이어갑니다."
         ],
         role: [
             "경험 카드에서 지원 기록까지 이어지는 제품 흐름 설계",
-            "Flutter 화면과 FastAPI 로그인·데이터·채팅·스트리밍 연동",
-            "모델 학습부터 Ollama 배포까지 로컬 추론 구성"
+            "Flutter 화면과 FastAPI 로그인·데이터·프롬프트·조회 도구 연동",
+            "Windows 로컬 Ollama 생성과 조회 도구 루프 구성"
         ],
         stackWhy: [
             { name: "Flutter · Riverpod", why: "카드, 자소서, 면접 화면의 상태를 한 앱에서 다룹니다." },
-            { name: "FastAPI", why: "로그인, 커리어 데이터, AI 스트리밍을 서버 한곳에서 처리합니다." },
-            { name: "Qwen3-1.7B · QLoRA", why: "자소서 코칭에 맞게 작은 모델을 직접 학습합니다." },
-            { name: "Ollama", why: "사용자 문장을 외부 API 없이 기기 안에서 생성합니다." },
+            { name: "FastAPI", why: "프롬프트를 만들고, 생성 중 경험 카드와 지원 기록을 조회합니다." },
+            { name: "Ollama · qwen3.8:27b", why: "Windows에서 문장을 로컬로 생성합니다. jaso-coach는 코치 이름입니다." },
             { name: "PostgreSQL", why: "커리어 데이터와 채팅 기록을 서버에 남깁니다." }
         ],
         troubleshooting: [
             {
                 problem: "자소서가 사용자가 말하지 않은 성과와 역할을 만들어 냈습니다.",
                 cause: "모델이 경험 카드 밖의 문장까지 이어서 썼습니다.",
-                fix: "선택한 경험 카드만 프롬프트에 넣었습니다. 카드가 없으면 최근 카드만 사용합니다.",
-                result: "생성에 들어가는 근거는 사용자가 직접 남긴 사실입니다."
+                fix: "생성 중 조회 표시가 나오면 FastAPI가 경험 카드나 지원 기록을 돌려줍니다. 조회는 최대 2회이고, 그 사실로 답을 이어갑니다.",
+                result: "답에 들어가는 근거는 저장된 경험과 지원 기록입니다. Evidence 형식은 카드에 없는 숫자를 미입력으로 둡니다."
             }
         ],
         ai: [
-            "jaso-coach가 마스터 자소서와 면접 답을 작성합니다.",
-            "Gold 데이터를 합성해 Qwen3-1.7B를 QLoRA로 학습하고, GGUF로 바꿔 Ollama에 올립니다.",
-            "근거는 검색으로 넓게 가져온 문서가 아니라, 사용자가 고른 경험 카드입니다."
+            "Windows 앱의 jaso-coach가 이 PC의 Ollama qwen3.8:27b로 자소서와 면접 답을 생성합니다.",
+            "생성 중 경험 조회나 지원 기록 조회가 나오면 FastAPI가 해당 기록을 읽고, 답을 이어갑니다. 조회는 최대 2회입니다.",
+            "jaso-balance, jaso-evidence, jaso-insight, jaso-scan은 모델이 아니라 출력 형식입니다. Evidence는 카드에 없는 숫자를 미입력으로 둡니다."
         ],
         links: [
             { label: "앱 레포", url: "https://github.com/rlatkdwns575/JASOSUPPORTER" },
-            { label: "모델 학습 레포", url: "https://github.com/rlatkdwns575/jasosupporter-ml" }
+            { label: "학습·평가 레포", url: "https://github.com/rlatkdwns575/jasosupporter-ml" }
         ]
     },
     "isa-decision-helper": {

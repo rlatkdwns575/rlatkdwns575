@@ -27,7 +27,7 @@
 ### ⭐ Main
 
 - **Language:** `Python` `Dart` `TypeScript`
-- **AI & Data:** `LLM` `RAG` `Qwen3-1.7B` `QLoRA SFT` `PyTorch` `Kronos` `walk-forward eval`
+- **AI & Data:** `LLM` `RAG` `Ollama` `qwen3.8:27b` `QLoRA SFT` `PyTorch` `Kronos` `walk-forward eval`
 - **App & Services:** `Flutter` `Next.js` `FastAPI` `Supabase` `Gemini API`
 - **Infra & Workflow:** `Docker` `Vercel` `Railway` `Git` `GitHub`
 
@@ -59,17 +59,17 @@
 
 ## 🤖 [JASOSUPPORTER](https://github.com/rlatkdwns575/JASOSUPPORTER)
 
-> **Personalized RAG-based cover letter assistant with local experience context**
+> **Local Ollama coach that looks up experience and application records while it writes**
 
-* 📚 Built a personalized RAG workflow using Experience cards and writing guidelines in a local store (no vector database)
-* 🎯 Injected user-selected Experience cards directly; used the most recent top-k cards as fallback when none were selected
-* 🔗 Designed context assembly, prompt generation, and backend service flow to minimize unsupported claims
-* 🧠 Fine-tuned Qwen/Qwen3-1.7B with QLoRA SFT in a separate `jasosupporter-ml` repository and evaluated factuality, question relevance, and structure
-* 📱 Integrated the AI writing workflow with a Flutter client for an end-to-end career preparation service
+* 📚 Stores experience, essays, interviews, and applications as reusable career records
+* 🪟 Windows app generates with local Ollama `qwen3.8:27b`. `jaso-coach` is the coach name, and the four style names are output formats
+* 🔁 During generation, the client calls FastAPI up to twice to look up experience cards or application records, then continues the answer from those facts
+* 🎯 Evidence output leaves numbers that are not in the looked-up facts as unfilled
+* 📱 Flutter client and FastAPI handle auth, career data, prompts, and the lookup tools
 
 **Tech Stack**
 
-`Python` `Qwen3-1.7B` `QLoRA` `RAG` `Local Store` `Flutter` `GitHub`
+`Flutter` `FastAPI` `Ollama` `qwen3.8:27b` `PostgreSQL` `Python`
 
 ---
 

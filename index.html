@@ -94,7 +94,7 @@
                         <h3>AI를 서비스로 만드는 사람</h3>
                         <ul class="dash-list">
                             <li>LLM·RAG·AI Agent 기반 AI 서비스 설계와 구현에 집중합니다.</li>
-                            <li>Qwen3-1.7B를 QLoRA로 파인튜닝하고 로컬 추론 파이프라인을 구성했습니다.</li>
+                            <li>로컬 Ollama 생성 중 경험·지원 기록을 조회해 답을 이어가는 코칭 루프를 구성했습니다.</li>
                             <li>RAG가 사용자의 사실만 근거로 안정적으로 동작하도록 설계·검증합니다.</li>
                             <li>대표 경험: JasoSupporter, jasosupporter-ml</li>
                         </ul>
@@ -129,11 +129,11 @@
                         </div>
                         <h3>JasoSupporter — 자소서·커리어 AI 코치</h3>
                         <p>
-                            경험을 사실 단위로 구조화해 마스터 자소서·면접 답변으로 재사용하고,
-                            로컬 파인튜닝 모델이 사용자 사실만으로 글쓰기를 돕는 Flutter + FastAPI 앱.
+                            경험을 카드로 저장하고, Windows의 로컬 Ollama가 답을 쓰는 동안
+                            FastAPI로 경험·지원 기록을 최대 2회 조회해 문장을 이어가는 자소서·면접 코치.
                         </p>
                         <div class="project-foot">
-                            <span class="project-result">Qwen3-1.7B · QLoRA SFT</span>
+                            <span class="project-result">로컬 Ollama · 조회 최대 2회</span>
                             <span class="project-more">자세히 →</span>
                         </div>
                     </article>
@@ -239,7 +239,8 @@
                                     <div class="stack-badges">
                                         <span>LLM</span>
                                         <span>RAG</span>
-                                        <span>Qwen3-1.7B</span>
+                                        <span>Ollama</span>
+                                        <span>qwen3.8:27b</span>
                                         <span>QLoRA SFT</span>
                                         <span>PyTorch</span>
                                         <span>Kronos</span>
@@ -388,6 +389,6 @@
         </div>
     </div>
 
-    <script src="app.js?v=16"></script>
+    <script src="app.js?v=17"></script>
 </body>
 </html>
