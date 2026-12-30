@@ -1113,8 +1113,25 @@ button {
     margin-top: 16px;
 }
 
+.brief-groups {
+    margin-top: 16px;
+}
+
+.brief-groups.is-columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
 .brief-group {
     margin-top: 22px;
+}
+
+.brief-groups.is-columns .brief-group {
+    margin-top: 0;
+    padding: 14px 14px 12px;
+    background: #f8fafc;
+    border-radius: 14px;
 }
 
 .brief-group h3 {
@@ -1122,6 +1139,32 @@ button {
     font-size: 15px;
     font-weight: 700;
     color: var(--ink);
+}
+
+.brief-note {
+    margin: 0 0 10px;
+    color: var(--ink-soft);
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.brief-spec {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+}
+
+.brief-spec dt {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.brief-spec dd {
+    margin: 1px 0 0;
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.45;
 }
 
 .brief-group .case-copy {
@@ -1635,6 +1678,7 @@ button {
     .stack-why,
     .stat-row,
     .call-shift,
+    .brief-groups.is-columns,
     .shot-set.is-board,
     .shot-set.is-slide .shot {
         grid-template-columns: 1fr;

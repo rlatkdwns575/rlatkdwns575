@@ -46,54 +46,41 @@ const projectData = {
             {
                 title: "모델 구조",
                 paragraphs: [
-                    "앱은 qwen3.8:27b 하나로 생성합니다. 학습은 Qwen3-4B에 QLoRA를 적용했고, 화면의 ART 과제와 출력 형식은 시스템 프롬프트로 나눕니다."
+                    "앱은 qwen3.8:27b 하나로 생성합니다. 학습은 Qwen3-4B QLoRA이고, ART 과제와 출력 형식은 시스템 프롬프트로 나눕니다."
                 ],
+                groupLayout: "columns",
                 groups: [
                     {
                         title: "QLoRA",
-                        paragraphs: [
-                            "베이스는 Qwen/Qwen3-4B입니다. 4bit NF4, rank 16, alpha 32이고, 손실은 assistant 토큰만 계산합니다."
-                        ],
-                        table: {
-                            head: ["항목", "값"],
-                            rows: [
-                                ["양자화", "4bit NF4, double quant, bf16"],
-                                ["LoRA", "rank 16, alpha 32, dropout 0.05"],
-                                ["대상", "q, k, v, o, gate, up, down"],
-                                ["학습", "2 epoch, lr 1e-4, seq 4096, 유효 배치 16"],
-                                ["데이터 게이트", "train 200행, val 20행, 행동 태스크 35% 이상"]
-                            ]
-                        }
+                        rows: [
+                            ["베이스", "Qwen/Qwen3-4B"],
+                            ["양자화", "4bit NF4, double quant, bf16"],
+                            ["LoRA", "rank 16, alpha 32, dropout 0.05"],
+                            ["대상", "q, k, v, o, gate, up, down"],
+                            ["학습", "2 epoch, lr 1e-4, seq 4096, 유효 배치 16"],
+                            ["손실", "assistant 토큰만 계산"],
+                            ["게이트", "train 200행, val 20행, 행동 태스크 35% 이상"]
+                        ]
                     },
                     {
                         title: "ART 과제",
-                        paragraphs: [
-                            "시스템 프롬프트는 언어, 과제, 사실 규칙, 조회 도구, 출력 형식 순으로 붙습니다."
-                        ],
-                        table: {
-                            head: ["과제", "하는 일"],
-                            rows: [
-                                ["경험 정리", "메모를 표로 바꾸고, 빠진 기간·역할·결과·도구를 질문합니다."],
-                                ["마스터 자소서", "선택한 경험만으로 문항 초안을 쓰고, 카드에 없는 수치를 빼고 고칩니다."],
-                                ["면접", "예상 질문, 답변 초안, 꼬리 질문 위험, 빈 정보를 말합니다."],
-                                ["채용·지원", "저장된 지원 기록과 붙인 공고만 정리하고, 저장된 경험만 연결합니다."]
-                            ]
-                        }
+                        note: "프롬프트는 언어, 과제, 사실 규칙, 조회 도구, 출력 형식 순입니다.",
+                        rows: [
+                            ["경험 정리", "메모를 표로 바꾸고, 빈 칸을 질문합니다."],
+                            ["마스터 자소서", "선택 경험으로 초안을 쓰고, 없는 수치를 빼고 고칩니다."],
+                            ["면접", "예상 질문, 답변 초안, 꼬리 위험, 빈 정보를 말합니다."],
+                            ["채용·지원", "저장된 지원 기록과 공고만 정리하고, 경험을 연결합니다."]
+                        ]
                     },
                     {
                         title: "출력 형식",
-                        paragraphs: [
-                            "Jaso-Balance, Jaso-Evidence, Jaso-Insight, Jaso-Scan은 같은 qwen3.8:27b의 출력 형식입니다. 사실은 유지하고, 강조만 바꿉니다."
-                        ],
-                        table: {
-                            head: ["형식", "쓰는 방식"],
-                            rows: [
-                                ["Jaso-Balance", "사실을 고정하고, 문항 적합성과 의미를 면접에서 방어 가능하게 씁니다."],
-                                ["Jaso-Evidence", "수치, 이전과 이후, 역할, 결과 순서로 씁니다. 없는 숫자는 미입력으로 두고, 해석은 한 줄입니다."],
-                                ["Jaso-Insight", "상황 판단, 배운 점, 직무 연결을 드러냅니다. 입력에 없는 사실과 수치는 만들지 않습니다."],
-                                ["Jaso-Scan", "두괄식, 개조식, 목록으로 정리하고 수식어를 줄입니다."]
-                            ]
-                        }
+                        note: "같은 qwen3.8:27b에서 사실은 유지하고 강조만 바꿉니다.",
+                        rows: [
+                            ["Jaso-Balance", "사실 고정, 문항 적합성과 의미"],
+                            ["Jaso-Evidence", "수치, 전후, 역할, 결과. 없는 숫자는 미입력"],
+                            ["Jaso-Insight", "판단, 배운 점, 직무 연결"],
+                            ["Jaso-Scan", "두괄식 목록, 수식어 축소"]
+                        ]
                     }
                 ]
             },
@@ -685,13 +672,26 @@ function renderBriefs(project) {
             section.appendChild(list);
         }
         if (block.table && block.table.rows) appendBriefTable(section, block.table);
-        (block.groups || []).forEach((group) => {
-            const wrap = el("div", "brief-group");
-            if (group.title) wrap.appendChild(el("h3", null, group.title));
-            (group.paragraphs || []).forEach((paragraph) => wrap.appendChild(el("p", "case-copy", paragraph)));
-            if (group.table && group.table.rows) appendBriefTable(wrap, group.table);
-            section.appendChild(wrap);
-        });
+        if (block.groups && block.groups.length) {
+            const grid = el("div", block.groupLayout === "columns" ? "brief-groups is-columns" : "brief-groups");
+            block.groups.forEach((group) => {
+                const wrap = el("div", "brief-group");
+                if (group.title) wrap.appendChild(el("h3", null, group.title));
+                if (group.note) wrap.appendChild(el("p", "brief-note", group.note));
+                (group.paragraphs || []).forEach((paragraph) => wrap.appendChild(el("p", "case-copy", paragraph)));
+                if (group.rows && group.rows.length) {
+                    const spec = el("dl", "brief-spec");
+                    group.rows.forEach(([label, value]) => {
+                        spec.appendChild(el("dt", null, label));
+                        spec.appendChild(el("dd", null, value));
+                    });
+                    wrap.appendChild(spec);
+                }
+                if (group.table && group.table.rows) appendBriefTable(wrap, group.table);
+                grid.appendChild(wrap);
+            });
+            section.appendChild(grid);
+        }
         if (block.compare) renderCompare(section, block.compare);
         projectBriefs.appendChild(section);
     });
