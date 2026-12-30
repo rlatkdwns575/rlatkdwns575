@@ -52,6 +52,7 @@ const projectData = {
                 groups: [
                     {
                         title: "QLoRA",
+                        wide: true,
                         rows: [
                             ["베이스", "Qwen/Qwen3-4B"],
                             ["양자화", "4bit NF4, double quant, bf16"],
@@ -675,17 +676,19 @@ function renderBriefs(project) {
         if (block.groups && block.groups.length) {
             const grid = el("div", block.groupLayout === "columns" ? "brief-groups is-columns" : "brief-groups");
             block.groups.forEach((group) => {
-                const wrap = el("div", "brief-group");
+                const wrap = el("div", group.wide ? "brief-group is-wide" : "brief-group");
                 if (group.title) wrap.appendChild(el("h3", null, group.title));
                 if (group.note) wrap.appendChild(el("p", "brief-note", group.note));
                 (group.paragraphs || []).forEach((paragraph) => wrap.appendChild(el("p", "case-copy", paragraph)));
                 if (group.rows && group.rows.length) {
-                    const spec = el("dl", "brief-spec");
+                    const list = el("ul", "brief-list");
                     group.rows.forEach(([label, value]) => {
-                        spec.appendChild(el("dt", null, label));
-                        spec.appendChild(el("dd", null, value));
+                        const item = el("li");
+                        item.appendChild(el("strong", null, label));
+                        item.appendChild(document.createTextNode(": " + value));
+                        list.appendChild(item);
                     });
-                    wrap.appendChild(spec);
+                    wrap.appendChild(list);
                 }
                 if (group.table && group.table.rows) appendBriefTable(wrap, group.table);
                 grid.appendChild(wrap);

@@ -1119,8 +1119,23 @@ button {
 
 .brief-groups.is-columns {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
+}
+
+.brief-groups.is-columns .brief-group.is-wide {
+    grid-column: 1 / -1;
+}
+
+.brief-group.is-wide .brief-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 10px;
+}
+
+.brief-group.is-wide .brief-list li {
+    margin: 0;
 }
 
 .brief-group {
@@ -1129,42 +1144,61 @@ button {
 
 .brief-groups.is-columns .brief-group {
     margin-top: 0;
-    padding: 14px 14px 12px;
-    background: #f8fafc;
+    padding: 16px 16px 14px;
+    background: var(--paper);
+    border: 1px solid var(--line);
     border-radius: 14px;
 }
 
 .brief-group h3 {
-    margin: 0 0 8px;
-    font-size: 15px;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+    font-size: 16px;
     font-weight: 700;
     color: var(--ink);
 }
 
 .brief-note {
-    margin: 0 0 10px;
+    margin: 0 0 12px;
     color: var(--ink-soft);
-    font-size: 13.5px;
-    line-height: 1.5;
+    font-size: 14px;
+    line-height: 1.55;
 }
 
-.brief-spec {
-    display: grid;
-    gap: 8px;
+.brief-list {
+    list-style: none;
+    padding: 0;
     margin: 0;
 }
 
-.brief-spec dt {
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--muted);
+.brief-list li {
+    position: relative;
+    padding-left: 16px;
+    margin: 0 0 10px;
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    line-height: 1.55;
 }
 
-.brief-spec dd {
-    margin: 1px 0 0;
-    color: var(--ink-soft);
-    font-size: 14px;
-    line-height: 1.45;
+.brief-list li:last-child {
+    margin-bottom: 0;
+}
+
+.brief-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.brief-list strong {
+    color: var(--ink);
+    font-weight: 700;
 }
 
 .brief-group .case-copy {
@@ -1679,6 +1713,7 @@ button {
     .stat-row,
     .call-shift,
     .brief-groups.is-columns,
+    .brief-group.is-wide .brief-list,
     .shot-set.is-board,
     .shot-set.is-slide .shot {
         grid-template-columns: 1fr;
