@@ -49,6 +49,11 @@ const projectData = {
                     "앱은 순정 qwen3.8:27b 하나로 생성합니다. ART 과제 네 개와 출력 형식 네 개는 같은 모델의 시스템 프롬프트입니다. 생성이 끝나면 모든 형식의 답을 FastAPI /chat/ground가 선택 카드와 지원 기록에 대조합니다.",
                     "QLoRA는 같은 베이스 Qwen/Qwen3.8-27B로 설정되어 있습니다. 27B 어댑터와 jaso-coach-27b 태그는 아직 없고, 앱은 학습 태그를 호출하지 않습니다."
                 ],
+                figure: {
+                    src: "assets/jasosupporter/JasoSupporter_Model_Architecture.png",
+                    caption: "모델 구조",
+                    kind: "diagram"
+                },
                 groupLayout: "columns",
                 groups: [
                     {
@@ -113,6 +118,11 @@ const projectData = {
                 paragraphs: [
                     "평가는 사실성, 문항 적합·인사이트, 구조·출력 형식을 따로 봅니다. 결과는 자동 평가 기반 성능입니다."
                 ],
+                figure: {
+                    src: "assets/jasosupporter/JasoSupporter_Evaluation_Architecture.png",
+                    caption: "평가 구조",
+                    kind: "diagram"
+                },
                 groupLayout: "columns",
                 groups: [
                     {
@@ -165,20 +175,6 @@ const projectData = {
             "생성 중 경험 조회나 지원 기록 조회가 나오면 FastAPI가 해당 기록을 읽고, 답을 이어갑니다. 조회는 최대 2회입니다.",
             "생성이 끝나면 모든 출력 형식의 답을 /chat/ground가 선택 카드와 지원 기록에 대조합니다."
         ],
-        diagramsTitle: "구조",
-        diagramsLayout: "stack",
-        diagrams: [
-            {
-                src: "assets/jasosupporter/JasoSupporter_Model_Architecture.png",
-                caption: "모델 구조",
-                note: "Windows 앱이 FastAPI에서 프롬프트를 받고, 이 PC의 순정 qwen3.8:27b로 생성합니다. 조회는 최대 2회이고, 생성이 끝나면 /chat/ground가 모든 출력 형식을 대조합니다. QLoRA와 jaso-coach-27b는 아직 배포하지 않았습니다."
-            },
-            {
-                src: "assets/jasosupporter/JasoSupporter_Evaluation_Architecture.png",
-                caption: "평가 구조",
-                note: "사실성은 FActScore, 문항 적합·인사이트는 TICK, 구조·출력 형식은 IFEval로 봅니다. 64건은 ART 4 × 출력 형식 4 × 사례 4의 설계이고, 아직 실행하지 않았습니다."
-            }
-        ],
         links: [
             { label: "앱 레포", url: "https://github.com/rlatkdwns575/JASOSUPPORTER" },
             { label: "학습·평가 레포", url: "https://github.com/rlatkdwns575/jasosupporter-ml" }
@@ -221,15 +217,6 @@ const projectData = {
                 frame: "board"
             }
         ],
-        diagramsTitle: "구조",
-        diagramsLayout: "stack",
-        diagrams: [
-            {
-                src: "assets/isa_decision/ISA_Decision_Helper_Model_Architecture.png",
-                caption: "모델 구조",
-                note: "FinanceDataReader 시세를 Kronos-mini light_mini가 경로로 예측하고, ISA 세후 규칙으로 매수와 대기를 나눕니다. 화면은 Vercel의 Next.js, 추론은 Railway의 FastAPI입니다."
-            }
-        ],
         troubleCharts: [
             {
                 src: "assets/isa_decision/perf-before-after.png",
@@ -253,6 +240,19 @@ const projectData = {
             "검색, 관심 종목, 매수·대기, 포트폴리오 배분 화면 구현",
             "세후 점수와 walk-forward 평가, 오탐 우선 기준의 모델 선정",
             "오탐이 남은 전체 파인튜닝 제외, 토크나이저 고정 light_mini를 서비스 모델로 채택"
+        ],
+        blocks: [
+            {
+                title: "모델 구조",
+                paragraphs: [
+                    "FinanceDataReader 시세를 Kronos-mini light_mini가 경로로 예측하고, ISA 세후 규칙으로 매수와 대기를 나눕니다. 화면은 Vercel의 Next.js, 추론은 Railway의 FastAPI입니다."
+                ],
+                figure: {
+                    src: "assets/isa_decision/ISA_Decision_Helper_Model_Architecture.png",
+                    caption: "모델 구조",
+                    kind: "diagram"
+                }
+            }
         ],
         stackWhy: [
             { name: "Next.js · TypeScript", why: "검색, 매수·대기, 포트폴리오를 한 화면 흐름으로 만듭니다." },
@@ -717,13 +717,19 @@ function renderBriefs(project) {
         section.appendChild(el("h2", null, block.title));
         (block.paragraphs || []).forEach((paragraph) => section.appendChild(el("p", "case-copy", paragraph)));
         if (block.figure) {
-            const figure = el("figure", "shot brief-figure");
+            const isDiagram = block.figure.kind === "diagram";
+            const figure = el("figure", isDiagram ? "shot brief-figure is-diagram" : "shot brief-figure");
             const img = document.createElement("img");
             img.src = block.figure.src;
-            img.alt = block.title;
+            img.alt = block.figure.caption || block.title;
             img.loading = "lazy";
             figure.appendChild(img);
-            bindZoom(figure, { src: block.figure.src, caption: block.title });
+            if (isDiagram) {
+                const copy = el("figcaption", "shot-copy");
+                copy.appendChild(el("p", null, "그림을 누르면 크게 볼 수 있습니다."));
+                figure.appendChild(copy);
+            }
+            bindZoom(figure, { src: block.figure.src, caption: block.figure.caption || block.title });
             section.appendChild(figure);
         }
         if (block.items && block.items.length) fillList(section, block.items);
@@ -1070,14 +1076,25 @@ function syncRoute() {
     showHome(location.hash);
 }
 
+function fitLightboxImage() {
+    if (!lightboxImg.naturalWidth) return;
+    const dpr = window.devicePixelRatio || 1;
+    const sharpCss = lightboxImg.naturalWidth / dpr;
+    const nativeCss = lightboxImg.naturalWidth;
+    const maxCss = Math.min(window.innerWidth - 48, Math.max(sharpCss, Math.min(nativeCss, 1100)));
+    lightboxImg.style.maxWidth = Math.round(maxCss) + "px";
+}
+
 function openLightbox(item, trigger) {
     lightboxReturnFocus = trigger || document.activeElement;
+    lightboxImg.onload = fitLightboxImage;
     lightboxImg.src = item.src;
     lightboxImg.alt = item.caption || "";
     lightboxCaption.textContent = [item.caption, item.note].filter(Boolean).join(" — ");
     lightbox.classList.remove("hidden");
     lightbox.setAttribute("aria-hidden", "false");
     document.body.classList.add("lightbox-open");
+    if (lightboxImg.complete) fitLightboxImage();
     lightboxClose.focus();
 }
 
@@ -1088,6 +1105,7 @@ function closeLightbox() {
     lightbox.setAttribute("aria-hidden", "true");
     document.body.classList.remove("lightbox-open");
     lightboxImg.removeAttribute("src");
+    lightboxImg.style.maxWidth = "";
     lightboxCaption.textContent = "";
     if (wasOpen && lightboxReturnFocus && typeof lightboxReturnFocus.focus === "function") {
         lightboxReturnFocus.focus();

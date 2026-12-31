@@ -1213,6 +1213,21 @@ button {
     border-radius: 12px;
 }
 
+.brief-figure.is-diagram {
+    max-width: 720px;
+    margin: 16px auto 0;
+}
+
+.brief-figure.is-diagram img {
+    width: 100%;
+    height: auto;
+}
+
+.project-block .brief-figure + .brief-groups,
+.project-block .case-copy + .brief-figure.is-diagram {
+    margin-top: 16px;
+}
+
 .case-grid + .result-badge,
 .case-grid + .stat-row,
 .trouble-charts {
@@ -1580,7 +1595,7 @@ button {
 .lightbox-dialog {
     position: relative;
     z-index: 1;
-    width: min(1200px, 100%);
+    width: min(1100px, 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1588,7 +1603,8 @@ button {
 }
 
 .lightbox-dialog img {
-    width: 100%;
+    width: auto;
+    max-width: 100%;
     max-height: calc(100vh - 140px);
     object-fit: contain;
     background: var(--surface);
