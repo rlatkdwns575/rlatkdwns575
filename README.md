@@ -67,7 +67,7 @@
 * 🪟 `Jaso-Balance`, `Jaso-Evidence`, `Jaso-Insight`, and `Jaso-Scan` change only the output contract on the same `qwen3.8:27b` model
 * 🔁 During generation, the client calls FastAPI up to twice to look up experience cards or application records, then continues the answer from those facts
 * 🔎 After generation, FastAPI `/chat/ground` checks every output format against the selected cards, saved applications, pasted postings, and tool results
-* 📏 Evaluation combines FActScore for atomic factuality, TICK checklists for task fit, and IFEval-style code checks for length, structure, and output format. Results are automatic-eval scores, not human essay preference. The 64-item set is a design and has not been run. EvalOpt is kept as research history and is paused until human preference data exists. Unmeasured scores are not reported
+* 📏 Evaluation combines FActScore for atomic factuality, TICK checklists for task fit, and IFEval-style code checks for length, structure, and output format. Results are automatic-eval scores. The 64-item set is a design and has not been run. Unmeasured scores are not reported
 
 **Tech Stack**
 
