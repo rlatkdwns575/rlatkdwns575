@@ -165,6 +165,20 @@ const projectData = {
             "생성 중 경험 조회나 지원 기록 조회가 나오면 FastAPI가 해당 기록을 읽고, 답을 이어갑니다. 조회는 최대 2회입니다.",
             "생성이 끝나면 모든 출력 형식의 답을 /chat/ground가 선택 카드와 지원 기록에 대조합니다."
         ],
+        diagramsTitle: "구조",
+        diagramsLayout: "stack",
+        diagrams: [
+            {
+                src: "assets/jasosupporter/JasoSupporter_Model_Architecture.png",
+                caption: "모델 구조",
+                note: "Windows 앱이 FastAPI에서 프롬프트를 받고, 이 PC의 순정 qwen3.8:27b로 생성합니다. 조회는 최대 2회이고, 생성이 끝나면 /chat/ground가 모든 출력 형식을 대조합니다. QLoRA와 jaso-coach-27b는 아직 배포하지 않았습니다."
+            },
+            {
+                src: "assets/jasosupporter/JasoSupporter_Evaluation_Architecture.png",
+                caption: "평가 구조",
+                note: "사실성은 FActScore, 문항 적합·인사이트는 TICK, 구조·출력 형식은 IFEval로 봅니다. 64건은 ART 4 × 출력 형식 4 × 사례 4의 설계이고, 아직 실행하지 않았습니다."
+            }
+        ],
         links: [
             { label: "앱 레포", url: "https://github.com/rlatkdwns575/JASOSUPPORTER" },
             { label: "학습·평가 레포", url: "https://github.com/rlatkdwns575/jasosupporter-ml" }
@@ -205,6 +219,15 @@ const projectData = {
                 note: "매수로 고른 종목의 비중, 정수 주, 남은 현금을 납입금 기준으로 나눕니다.",
                 kind: "screen",
                 frame: "board"
+            }
+        ],
+        diagramsTitle: "구조",
+        diagramsLayout: "stack",
+        diagrams: [
+            {
+                src: "assets/isa_decision/ISA_Decision_Helper_Model_Architecture.png",
+                caption: "모델 구조",
+                note: "FinanceDataReader 시세를 Kronos-mini light_mini가 경로로 예측하고, ISA 세후 규칙으로 매수와 대기를 나눕니다. 화면은 Vercel의 Next.js, 추론은 Railway의 FastAPI입니다."
             }
         ],
         troubleCharts: [
@@ -823,7 +846,7 @@ function renderDiagrams(project) {
     }
     projectDiagrams.classList.remove("hidden");
     projectDiagrams.appendChild(el("h2", null, project.diagramsTitle || "구조"));
-    const list = el("div", "shot-set is-board");
+    const list = el("div", project.diagramsLayout === "stack" ? "shot-set is-chart" : "shot-set is-board");
     items.forEach((item) => {
         const figure = mediaFigure(item, project);
         bindZoom(figure, item);
