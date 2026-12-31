@@ -62,11 +62,12 @@
 > **Local Ollama coach that looks up experience and application records while it writes**
 
 * 📚 Stores experience, essays, interviews, and applications as reusable career records
-* 🧠 Trained a QLoRA adapter on `Qwen/Qwen3-4B` (4-bit NF4, rank 16) with assistant-token loss. The app generates with local Ollama `qwen3.8:27b`
+* 🧠 The app generates with stock local Ollama `qwen3.8:27b`. QLoRA is configured for the same base, `Qwen/Qwen3.8-27B` (4-bit NF4, rank 16, assistant-token loss). The 27B adapter and `jaso-coach-27b` tag are not trained yet, and the app does not call a trained tag
 * 🗂️ ART tasks follow the screen: experience notes, master essay, interview, and job application. The system prompt adds language, task, fact rules, lookup tools, and output format
 * 🪟 `Jaso-Balance`, `Jaso-Evidence`, `Jaso-Insight`, and `Jaso-Scan` change only the output contract on the same `qwen3.8:27b` model
 * 🔁 During generation, the client calls FastAPI up to twice to look up experience cards or application records, then continues the answer from those facts
-* 📏 Evaluation keeps factuality separate from fit, structure, blank handling, format retention, and blinded human preference. A factuality regression fails the run even if other scores rise
+* 🔎 After generation, FastAPI `/chat/ground` checks every output format against the selected cards, saved applications, pasted postings, and tool results
+* 📏 Evaluation combines FActScore for atomic factuality, TICK checklists for task fit, and IFEval-style code checks for length, structure, and output format. Results are automatic-eval scores, not human essay preference. The 64-item set is a design and has not been run. EvalOpt is kept as research history and is paused until human preference data exists. Unmeasured scores are not reported
 
 **Tech Stack**
 

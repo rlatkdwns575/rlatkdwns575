@@ -3,9 +3,9 @@
 취업 준비생이 경험·스펙을 구조화하고 마스터 자소서·면접·지원 기록으로 재사용하는 Flutter + FastAPI 워크스페이스입니다.
 
 패키지 이름은 `jasosupporter`, 표시 이름은 **JasoSupporter**입니다.  
-코칭은 Windows 앱이 이 PC의 Ollama 고정 모델 `qwen3.8:27b`로 생성합니다. `jaso-coach`는 코치 이름입니다.
+코칭은 Windows 앱이 이 PC의 Ollama 순정 모델 `qwen3.8:27b`로 생성합니다. `jaso-coach`는 코치 이름입니다. ART 과제는 경험 정리, 자소서, 면접, 채용·지원입니다. `jaso-balance`, `jaso-evidence`, `jaso-insight`, `jaso-scan`은 가중치가 아니라 출력 형식입니다.
 
-학습·평가는 형제 레포 [jasosupporter-ml](https://github.com/rlatkdwns575/jasosupporter-ml)에서 수행합니다. 앱이 생성하는 모델은 `qwen3.8:27b`입니다.
+학습·평가는 형제 레포 [jasosupporter-ml](https://github.com/rlatkdwns575/jasosupporter-ml)에서 수행합니다. QLoRA 설정 베이스는 앱과 같은 `Qwen/Qwen3.8-27B`입니다. 27B 어댑터와 `jaso-coach-27b` 태그는 아직 없고, 앱은 학습 태그를 호출하지 않습니다.
 
 ## 프로젝트 개요
 
@@ -13,8 +13,11 @@
 |------|------|
 | Experience | 사실 창고 (STAR-like). 자소서 문장 아님 |
 | Master Essay | Q1–Q6 두괄식 5단. 선택 경험 사실만 인용 |
-| 추론 | Windows 앱 → 이 PC의 Ollama `qwen3.8:27b` |
+| 추론 | Windows 앱 → 이 PC의 순정 Ollama `qwen3.8:27b` |
+| ART 과제 | 경험 정리 / 자소서 / 면접 / 채용·지원 |
+| 출력 형식 | `jaso-balance` / `jaso-evidence` / `jaso-insight` / `jaso-scan` |
 | 조회 도구 | 생성 중 FastAPI `lookup_experience`, `lookup_application` (최대 2회) |
+| 근거 검증 | 생성 후 `POST /chat/ground`. 모든 출력 형식에 적용 |
 
 ## 아키텍처
 
@@ -23,8 +26,10 @@ Flutter (Riverpod)
   → ApiClient (JWT Bearer 또는 soft X-User-Id)
   → FastAPI (프롬프트, 경험·지원 조회 도구, CRUD, 채팅방)
 Windows 코칭
-  → 이 PC의 Ollama 고정 모델 qwen3.8:27b
+  → 이 PC의 Ollama 순정 모델 qwen3.8:27b
+  → ART 과제와 출력 형식은 시스템 프롬프트
   → 생성 중 조회 도구 최대 2회
+  → 생성 후 /chat/ground
 ```
 
 | 구분 | 담당 |
@@ -32,6 +37,7 @@ Windows 코칭
 | Windows 코칭 | 이 PC의 Ollama. 코치 이름 `jaso-coach` |
 | 시스템 프롬프트·경험 컨텍스트 | 서버가 선택한 경험 카드로 조합 |
 | 조회 도구 | `POST /chat/tool` 의 `lookup_experience`, `lookup_application` |
+| 근거 검증 | `POST /chat/ground`. 선택 카드·지원 기록·공고·도구 결과만 허용 |
 | 커리어 데이터·채팅방 | 서버 DB |
 
 ## 실행
@@ -100,6 +106,7 @@ python -m eval.generation_eval
 | career CRUD | spec / essay / application / interview |
 | `POST /chat/prompt` | Windows 코칭용 프롬프트 |
 | `POST /chat/tool` | 경험 카드·지원 기록 조회 도구 |
+| `POST /chat/ground` | 모든 출력 형식의 답을 선택 카드·지원 기록에 대조 |
 | `POST /chat` | AI SSE (공식, Ollama) |
 | `GET/POST/DELETE /chat-rooms` | 코치 대화 영속화 |
 | `POST /essay/draft\|full-review` | `/chat` 편의 래퍼 |
